@@ -10,4 +10,4 @@
  * So to fully end Black Friday: set BLACK_FRIDAY_ACTIVE = false AND run the
  * revert script.
  */
-export const BLACK_FRIDAY_ACTIVE = true;
+export const BLACK_FRIDAY_ACTIVE = false;
