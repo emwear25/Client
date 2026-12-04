@@ -154,6 +154,21 @@
         </div>
       </div>
     </template>
+
+    <div class="checkout-guest-form__group">
+      <label for="guest-notes" class="checkout-guest-form__label">
+        Бележки към поръчката (опционално)
+      </label>
+      <textarea
+        id="guest-notes"
+        :value="shippingForm.notes"
+        class="checkout-guest-form__input checkout-guest-form__textarea"
+        rows="3"
+        maxlength="500"
+        placeholder="Допълнителни инструкции за доставка..."
+        @input="updateShippingField('notes', $event)"
+      />
+    </div>
   </div>
 </template>
 
@@ -169,6 +184,7 @@ interface ShippingForm {
   street: string;
   city: string;
   postalCode: string;
+  notes?: string;
 }
 
 interface Props {
@@ -197,7 +213,7 @@ const updateField = (field: keyof GuestForm, event: Event) => {
 };
 
 const updateShippingField = (field: keyof ShippingForm, event: Event) => {
-  const target = event.target as HTMLInputElement;
+  const target = event.target as HTMLInputElement | HTMLTextAreaElement;
   emit("update:shippingForm", {
     ...props.shippingForm,
     [field]: target.value,
@@ -283,6 +299,11 @@ const updateShippingField = (field: keyof ShippingForm, event: Event) => {
         box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
       }
     }
+  }
+
+  &__textarea {
+    resize: vertical;
+    font-family: inherit;
   }
 
   &__hint {
