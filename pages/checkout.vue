@@ -1484,6 +1484,9 @@ const handleSubmit = async () => {
                 });
               }
 
+              // Customer's free-text "special instructions" from the product page
+              if (item.embroidery.notes) parts.push(`Инструкции: ${item.embroidery.notes}`);
+
               return parts.length > 0 ? parts.join(", ") : "Персонализиран";
             })()
           : null,
