@@ -44,7 +44,7 @@
                   :alt="product.customEmbroidery ? `${product.name}, с бродирано име по избор` : product.name"
                   class="pdp-gallery__img"
                   format="webp"
-                  quality="85"
+                  :quality="hiResGallery ? 'best' : 85"
                   width="800"
                   height="800"
                   sizes="100vw md:50vw lg:600px"
@@ -862,6 +862,11 @@ const isEmbroideryProduct = computed(() => {
   const cat = product.value?.category as any;
   const slug = cat && typeof cat === "object" ? cat.slug : "";
   return !NON_EMBROIDERY_CATS.includes(slug);
+});
+// Glossy 3D-printed toys lose detail at Cloudinary's default q_auto.
+const hiResGallery = computed(() => {
+  const cat = product.value?.category as any;
+  return (cat && typeof cat === "object" ? cat.slug : "") === "personalizirani-igrachki";
 });
 const personalizationNoun = computed(() => (isEmbroideryProduct.value ? "Бродирано име" : "Име"));
 const nameFieldLabel = computed(() => (isEmbroideryProduct.value ? "Име за бродерия" : "Име"));

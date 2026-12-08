@@ -16,6 +16,8 @@ export interface CloudinaryOptions {
   crop?: "limit" | "fill" | "pad";
   /** f_auto by default; use "jpg" for og:image / feeds that need a fixed format */
   format?: "auto" | "jpg" | "webp";
+  /** q_auto by default; "best" = q_auto:best for detail-critical product photos */
+  quality?: "auto" | "best";
 }
 
 export function cloudinaryUrl(src: string | null | undefined, opts: CloudinaryOptions = {}): string {
@@ -28,7 +30,7 @@ export function cloudinaryUrl(src: string | null | undefined, opts: CloudinaryOp
   // Already transformed (first path segment holds transformations) - leave it
   if (/^(?:[a-z]{1,3}_[^/,]+,?)+\//.test(rest) && !/^v\d+\//.test(rest)) return src;
 
-  const parts = [`f_${opts.format || "auto"}`, "q_auto", `c_${opts.crop || "limit"}`];
+  const parts = [`f_${opts.format || "auto"}`, opts.quality === "best" ? "q_auto:best" : "q_auto", `c_${opts.crop || "limit"}`];
   const w = Number(opts.width);
   const h = Number(opts.height);
   if (w > 0) parts.push(`w_${Math.round(w)}`);

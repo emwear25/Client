@@ -11,6 +11,10 @@ import { cloudinaryUrl } from "../utils/image";
 
 export const getImage: ProviderGetImage = (src, { modifiers = {} } = {}) => {
   return {
-    url: cloudinaryUrl(src, { width: modifiers.width, height: modifiers.height }),
+    url: cloudinaryUrl(src, {
+      width: modifiers.width,
+      height: modifiers.height,
+      quality: modifiers.quality === "best" ? "best" : undefined,
+    }),
   };
 };
