@@ -857,7 +857,7 @@ const selectedMethod = ref<string>("");
 
 // Non-embroidery categories (printed / 3D-raised name, NOT stitched):
 // use "Име" wording instead of "Бродирано име".
-const NON_EMBROIDERY_CATS = ["keychains", "personalizirani-koledni-ornamenti"];
+const NON_EMBROIDERY_CATS = ["keychains", "personalizirani-koledni-ornamenti", "personalizirani-igrachki"];
 const isEmbroideryProduct = computed(() => {
   const cat = product.value?.category as any;
   const slug = cat && typeof cat === "object" ? cat.slug : "";

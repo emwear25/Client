@@ -284,6 +284,16 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     related: ["podarak-za-bebe", "podarak-za-krashtene"],
   },
 
+  "personalizirani-igrachki": {
+    title: "Персонализирани играчки с име",
+    description:
+      "Детски играчки с името на детето – гараж с кола, крик и инструменти за сглобяване. Изработка по поръчка във Варна, доставка в цяла България.",
+    h1: "Персонализирани играчки",
+    intro:
+      "Играчки с името на детето – за сглобяване, разглобяване и дълга игра. Всяка се изработва по поръчка.",
+    sections: [],
+    faq: [],
+  },
   keychains: {
     title: "Персонализирани ключодържатели с име",
     description:

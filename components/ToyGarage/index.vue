@@ -5,7 +5,7 @@
         <NuxtLink :to="productLink" class="toy-garage__photo" aria-label="Персонализиран детски гараж с име">
           <img
             src="/img/home/toy-garage.webp"
-            alt="Дете играе с персонализиран гараж с име, кола и инструменти"
+            alt="Персонализиран детски гараж с име – целият комплект: гараж, кола, крик и инструменти"
             width="1100"
             height="1100"
             loading="lazy"
@@ -15,7 +15,7 @@
         <img
           class="toy-garage__kit"
           src="/img/home/toy-garage-kit.webp"
-          alt="Какво има в комплекта: гараж, кола, крик, отвертка, ключове, болтове и гайки"
+          alt="Дете завива болт на колата с отвертката от комплекта"
           width="700"
           height="700"
           loading="lazy"
