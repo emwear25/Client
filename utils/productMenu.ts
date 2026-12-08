@@ -44,6 +44,7 @@ export const productMenuGroups: ProductMenuGroup[] = [
     title: "Аксесоари и подаръци",
     items: [
       { label: "Ключодържатели", to: "/category/keychains", image: "/img/menu/keychains.jpg" },
+      { label: "Играчки с име", to: "/category/personalizirani-igrachki", image: "/img/menu/toys-garage.jpg" },
       { label: "Плюшени играчки", to: "/category/personalizirani-plusheni-igrachki", image: "/img/menu/plush-toys.jpg" },
       { label: "Гергефи", to: "/category/personalizirani-gergefi", image: "/img/menu/gergefi.jpg" },
     ],

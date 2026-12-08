@@ -4,6 +4,7 @@
     <BlackFridayBanner />
     <PromoBanner />
     <CategoryPromos />
+    <ToyGarage />
     <section class="home-intro">
       <div class="container home-intro__inner">
         <h1 class="home-intro__title">Персонализирани детски подаръци с бродирано име</h1>
