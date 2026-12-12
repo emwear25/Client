@@ -678,8 +678,8 @@ const contentCard = ref<HTMLElement | null>(null);
 // Full-bleed slides: originals on Cloudinary, served at q_auto:best in the width the screen needs.
 const fullSlides = {
   bags: {
-    desktop: "https://res.cloudinary.com/dynggmi04/image/upload/v1797109931/emwear/slider/bags-hero-2026.jpg",
-    mobile: "https://res.cloudinary.com/dynggmi04/image/upload/v1797109933/emwear/slider/bags-hero-2026-mobile.jpg",
+    desktop: "https://res.cloudinary.com/dynggmi04/image/upload/v1797110581/emwear/slider/bags-hero-mint.jpg",
+    mobile: "https://res.cloudinary.com/dynggmi04/image/upload/v1797110587/emwear/slider/bags-hero-mint-mobile.jpg",
   },
 };
 const srcset = (src: string, widths: number[]) =>
@@ -822,7 +822,7 @@ const renderCustomBullet = (index: number, className: string) => {
      ========================================== */
 
   &__slide--full {
-    background: #e6d3bb;
+    background: #cfd3bc;
   }
 
   &__full-pic {
@@ -848,7 +848,7 @@ const renderCustomBullet = (index: number, className: string) => {
     z-index: 2;
     left: 0;
     right: 0;
-    top: 7%;
+    top: 6%;
     padding: 0 1.5rem;
     text-align: center;
     color: $brand-ink;
@@ -902,6 +902,13 @@ const renderCustomBullet = (index: number, className: string) => {
   }
 
   &__full-text {
+    // Phone: hidden so the copy stays clear of the bags (moonkie-style minimal)
+    display: none;
+
+    @include up(md) {
+      display: block;
+    }
+
     font-family: $font-body;
     font-size: 0.9375rem;
     line-height: 1.5;
