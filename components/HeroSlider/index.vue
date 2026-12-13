@@ -79,7 +79,7 @@
         </div>
       </SwiperSlide>
 
-      <!-- Slide 3: our real machine embroidering a name (full-bleed, mint backdrop) -->
+      <!-- Slide 3: backpack in the embroidery hoop, top-down (full-bleed, mint backdrop) -->
       <SwiperSlide class="hero-slider__slide hero-slider__slide--full">
         <picture class="hero-slider__full-pic">
           <source media="(min-width: 1024px)" :srcset="srcset(fullSlides.embroidery.desktop, [1280, 1920, 2560, 3061])" sizes="100vw">
@@ -88,7 +88,7 @@
             :src="cloudinaryUrl(fullSlides.embroidery.mobile, { width: 1080, quality: 'best' })"
             :srcset="srcset(fullSlides.embroidery.mobile, [640, 828, 1080, 1440, 1817])"
             sizes="100vw"
-            alt="Бродираща машина Ricoma бродира името Алина върху детска раница с черешки"
+            alt="Детска раница с динозаври в рамка за бродиране с бродирано име ДЕНИС"
             loading="lazy"
             decoding="async"
           >
@@ -497,8 +497,8 @@ const fullSlides = {
     mobile: "https://res.cloudinary.com/dynggmi04/image/upload/v1797110587/emwear/slider/bags-hero-mint-mobile.jpg",
   },
   embroidery: {
-    desktop: "https://res.cloudinary.com/dynggmi04/image/upload/v1797170942/emwear/slider/embroidery-hero-mint.jpg",
-    mobile: "https://res.cloudinary.com/dynggmi04/image/upload/v1797170992/emwear/slider/embroidery-hero-mint-mobile.jpg",
+    desktop: "https://res.cloudinary.com/dynggmi04/image/upload/v1797172466/emwear/slider/hoop-hero-mint.jpg",
+    mobile: "https://res.cloudinary.com/dynggmi04/image/upload/v1797172516/emwear/slider/hoop-hero-mint-mobile.jpg",
   },
   garage: {
     desktop: "https://res.cloudinary.com/dynggmi04/image/upload/v1797154227/emwear/slider/garage-hero-mint.jpg",
