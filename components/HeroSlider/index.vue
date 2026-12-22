@@ -66,7 +66,7 @@
             :src="cloudinaryUrl(fullSlides.garage.mobile, { width: 1080, quality: 'best' })"
             :srcset="srcset(fullSlides.garage.mobile, [640, 828, 1080, 1440, 1817])"
             sizes="100vw"
-            alt="Персонализиран детски гараж с табела „Гаража на Боби“, кола, крик и инструменти"
+            alt="Персонализиран детски гараж с табела „Гаражът на Боби“, кола, крик и инструменти"
             loading="lazy"
             decoding="async"
           >
@@ -501,8 +501,8 @@ const fullSlides = {
     mobile: "https://res.cloudinary.com/dynggmi04/image/upload/v1797172516/emwear/slider/hoop-hero-mint-mobile.jpg",
   },
   garage: {
-    desktop: "https://res.cloudinary.com/dynggmi04/image/upload/v1797154227/emwear/slider/garage-hero-mint.jpg",
-    mobile: "https://res.cloudinary.com/dynggmi04/image/upload/v1797154233/emwear/slider/garage-hero-mint-mobile.jpg",
+    desktop: "https://res.cloudinary.com/dynggmi04/image/upload/v1797977495/emwear/slider/garage-hero-mint-v2.jpg",
+    mobile: "https://res.cloudinary.com/dynggmi04/image/upload/v1797977497/emwear/slider/garage-hero-mint-mobile-v2.jpg",
   },
 };
 const srcset = (src: string, widths: number[]) =>
