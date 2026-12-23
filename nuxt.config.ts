@@ -104,6 +104,14 @@ export default defineNuxtConfig({
           content: "telephone=no",
         },
         {
+          // WebMCP origin trial token. Public by design and valid only for
+          // https://www.emwear.bg; expires 2027-05-25
+          "http-equiv": "origin-trial",
+          content:
+            process.env.WEBMCP_ORIGIN_TRIAL_TOKEN ||
+            "AhnRCW0Pf7DizhAwPdA2oFiIub4PfQU5LtFXpYrr8a+dHTuUPEWIdZ9vtEtdxGlkA9FYpBnFSVE/fH9Bq/H6wAIAAABNeyJvcmlnaW4iOiJodHRwczovL3d3dy5lbXdlYXIuYmc6NDQzIiwiZmVhdHVyZSI6IldlYk1DUCIsImV4cGlyeSI6MTgxMTIwMzIwMH0=",
+        },
+        {
           name: "google-site-verification",
           content: "sHIs7mS_DUrEeMcB8eEyoKtupqBx-m1G8MrW67zKl4U",
         },

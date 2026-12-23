@@ -25,7 +25,13 @@
             Бъдете първи, които научават за нови колекции, специални оферти и ексклузивни дизайни
           </p>
         </div>
-        <form class="newsletter__form" @submit.prevent="handleSubmit">
+        <!-- toolname/tooldescription: WebMCP. An agent may fill the field; the visitor presses the button -->
+        <form
+          class="newsletter__form"
+          toolname="subscribe_newsletter"
+          tooldescription="Fill in the emWear newsletter form with the visitor's own email address. The visitor confirms by pressing the subscribe button."
+          @submit.prevent="onSubmit"
+        >
           <div class="newsletter__input-group">
             <Icon name="mdi:email-outline" class="newsletter__input-icon" />
             <input
@@ -34,6 +40,7 @@
               name="email"
               autocomplete="email"
               aria-label="Вашият имейл"
+              toolparamdescription="Email address given by the visitor for the newsletter"
               placeholder="вашия@имейл.com"
               class="newsletter__input"
               required
@@ -65,8 +72,18 @@ const email = ref("");
 const isLoading = ref(false);
 const toast = useToast();
 
-const handleSubmit = async () => {
-  if (!email.value || isLoading.value) return;
+// Browsers with WebMCP pass the outcome back to the agent that filled the form
+const onSubmit = (event: Event) => {
+  const submit = event as SubmitEvent & {
+    agentInvoked?: boolean;
+    respondWith?: (result: Promise<unknown>) => void;
+  };
+  const result = handleSubmit();
+  if (submit.agentInvoked) submit.respondWith?.(result);
+};
+
+const handleSubmit = async (): Promise<string> => {
+  if (!email.value || isLoading.value) return "Not sent";
 
   isLoading.value = true;
 
@@ -79,7 +96,9 @@ const handleSubmit = async () => {
     if (response && response.success) {
       toast.success(response.message || "Успешно се абонирахте за нашия бюлетин!");
       email.value = "";
+      return "Subscribed";
     }
+    return "Not subscribed";
   } catch (error: any) {
     console.error("Newsletter subscription error:", error);
     const errorMessage =
@@ -87,6 +106,7 @@ const handleSubmit = async () => {
       error?.message ||
       "Възникна грешка при абониране. Моля опитайте отново.";
     toast.error(errorMessage);
+    return `Not subscribed: ${errorMessage}`;
   } finally {
     isLoading.value = false;
   }
