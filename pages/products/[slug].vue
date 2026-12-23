@@ -1035,8 +1035,8 @@ const { data: productData, error: fetchError } = await useAsyncData(
   }
 );
 
-// If fetched by ID and product has slug, redirect to slug URL (301)
-if (productData.value && isObjectId && productData.value.slug) {
+// Old address (an ID, or the slug of a product merged into this one) → 301
+if (productData.value?.slug && productData.value.slug !== identifier) {
   await navigateTo(`/products/${productData.value.slug}`, {
     redirectCode: 301,
     external: false,
