@@ -1,7 +1,7 @@
 <template>
   <div class="site-header__icon-group">
     <!-- Favorites with Badge -->
-    <NuxtLink to="/favorites" class="site-header__favorites">
+    <NuxtLink to="/favorites" class="site-header__favorites" aria-label="Любими">
       <Icon name="mdi:heart-outline" class="site-header__favorites-icon" />
       <span v-if="isMounted && wishlistStore.count > 0" class="site-header__badge">
         {{ wishlistStore.count }}
@@ -9,7 +9,7 @@
     </NuxtLink>
 
     <!-- Cart with Badge -->
-    <button class="site-header__cart" @click="cartStore.openCart()">
+    <button type="button" class="site-header__cart" aria-label="Количка" @click="cartStore.openCart()">
       <Icon name="mdi:cart-outline" class="site-header__cart-icon" />
       <span v-if="isMounted && cartStore.itemCount > 0" class="site-header__badge">
         {{ cartStore.itemCount }}
@@ -21,7 +21,7 @@
       <button
         class="site-header__cart"
         :aria-expanded="isUserMenuOpen"
-        aria-label="User menu"
+        aria-label="Моят профил"
         style="
           color: var(--text-primary, #333) !important;
           visibility: visible !important;
@@ -66,7 +66,7 @@
     </div>
 
     <!-- Login (Guest) -->
-    <NuxtLink v-else-if="isMounted && showLoginIcon" to="/login" class="site-header__icon-btn">
+    <NuxtLink v-else-if="isMounted && showLoginIcon" to="/login" class="site-header__icon-btn" aria-label="Вход">
       <Icon name="mdi:account-outline" class="site-header__icon" />
     </NuxtLink>
 
@@ -74,7 +74,7 @@
     <button
       class="site-header__menu-toggle"
       :aria-expanded="menuOpen"
-      aria-label="Toggle navigation menu"
+      aria-label="Меню"
       @click="emit('toggleMenu')"
     >
       <Icon name="mdi:menu" class="site-header__menu-icon" />

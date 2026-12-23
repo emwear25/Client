@@ -1,0 +1,35 @@
+# emWear
+
+> Български онлайн магазин за детски подаръци с име: раници, халати, хавлии, кърпи, одеяла, играчки и ключодържатели. Всяко изделие се изработва по поръчка с името на детето.
+
+- Изработка: 1–2 работни дни
+- Доставка: в цяла България с Еконт или Спиди, безплатна над 80 €
+- Връщане: изделията с име не се връщат, освен при дефект или грешка от наша страна
+- Контакт: info@emwear.bg, +359 89 092 7520
+
+## Категории
+
+- [Детски раници с име](https://www.emwear.bg/category/kids-bags): 25 × 20 × 11 см, за ясла и детска градина
+- [Плюшени раници](https://www.emwear.bg/ranitsi/plusheni)
+- [Раници за момче](https://www.emwear.bg/ranitsi/za-momche)
+- [Раници за момиче](https://www.emwear.bg/ranitsi/za-momiche)
+- [Детски халати с име](https://www.emwear.bg/category/kid-bathrobes): от 6 месеца до 9 години
+- [Хавлии с качулка и име](https://www.emwear.bg/category/kids-towels): 90 × 90 см
+- [Кърпи за лице с име](https://www.emwear.bg/category/personalizirani-kurpi-za-lice): 40 × 60 см
+- [Муселинови одеяла с име](https://www.emwear.bg/category/kids-blankets): 110 × 110 см
+- [Ключодържатели с име](https://www.emwear.bg/category/keychains)
+- [Играчки с име](https://www.emwear.bg/category/personalizirani-igrachki)
+- [Плюшени играчки с име](https://www.emwear.bg/category/personalizirani-plusheni-igrachki)
+- [Гергефи с име](https://www.emwear.bg/category/personalizirani-gergefi)
+- [Коледни играчки за елха с име](https://www.emwear.bg/category/personalizirani-koledni-ornamenti)
+
+## Помощ
+
+- [Подаръци по повод](https://www.emwear.bg/podaratsi)
+- [Често задавани въпроси](https://www.emwear.bg/faq)
+- [Доставка и връщане](https://www.emwear.bg/shipping)
+- [Контакти](https://www.emwear.bg/contact)
+
+## Каталог
+
+- [Карта на сайта](https://www.emwear.bg/sitemap_index.xml)

@@ -14,7 +14,7 @@
       />
 
       <!-- Quick View Button -->
-      <button class="product-card__quick" @click.stop.prevent="$emit('quick-view', product)">
+      <button type="button" class="product-card__quick" :aria-label="`Бърз преглед: ${product.name}`" @click.stop.prevent="$emit('quick-view', product)">
         <span class="product-card__quick-text">Бърз Преглед</span>
         <svg
           class="product-card__quick-icon"
@@ -758,7 +758,7 @@ const getColorHexValue = (color: string | ColorObject | null | undefined): strin
   }
 
   &__out-of-stock-badge {
-    background: #dc4f3e;
+    background: #c23b2b;
     color: $color-white;
     padding: 12px 24px;
     font-size: 0.875rem;

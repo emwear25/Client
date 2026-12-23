@@ -96,7 +96,7 @@
         <div class="hero-slider__full-content">
           <div class="hero-slider__full-eyebrow">Прецизна машинна бродерия</div>
           <h2 class="hero-slider__full-title">Вашето име,<br >бродирано прецизно</h2>
-          <p class="hero-slider__full-text">Всяко име се бродира на професионална <br class="hero-slider__br-desk" >10-иглена машина</p>
+          <p class="hero-slider__full-text">Името се избродира с конец директно върху раницата <br class="hero-slider__br-desk" >и остава красиво пране след пране</p>
           <NuxtLink to="/products" class="hero-slider__full-cta">Създай своя</NuxtLink>
         </div>
       </SwiperSlide>
@@ -106,14 +106,14 @@
         <!-- Mobile: Full width image background -->
         <div
           class="hero-slider__mobile-bg"
-          :style="{ backgroundImage: `url(${slides[2].mobileImage || slides[2].image})` }"
+          :style="slideBackground(2)"
         />
 
         <!-- Desktop: Diagonal split image -->
         <div class="hero-slider__image-container hero-slider__image-container--diagonal-left">
           <div
             class="hero-slider__image"
-            :style="{ backgroundImage: `url('${slides[2].image}')` }"
+            :style="slideBackground(2)"
           />
         </div>
 
@@ -219,7 +219,7 @@
         <!-- Mobile: Full width image background -->
         <div
           class="hero-slider__mobile-bg"
-          :style="{ backgroundImage: `url(${slides[3].mobileImage || slides[3].image})` }"
+          :style="slideBackground(3)"
         />
 
         <div class="hero-slider__content-zone hero-slider__content-zone--left">
@@ -322,7 +322,7 @@
         <div class="hero-slider__image-container hero-slider__image-container--diagonal-right">
           <div
             class="hero-slider__image"
-            :style="{ backgroundImage: `url('${slides[3].image}')` }"
+            :style="slideBackground(3)"
             :data-slide="4"
           />
         </div>
@@ -536,6 +536,17 @@ const slides = ref([
     image: "/img/slider/toy-garage.webp",
   },
 ]);
+
+// CSS backgrounds can't be lazy: hold the last slides' photos back until the
+// page has loaded, so they don't compete with the first slide.
+const pageLoaded = ref(false);
+onMounted(() => {
+  const done = () => (pageLoaded.value = true);
+  if (document.readyState === "complete") done();
+  else window.addEventListener("load", done, { once: true });
+});
+const slideBackground = (index: number) =>
+  pageLoaded.value ? { backgroundImage: `url('${slides.value[index]?.image}')` } : {};
 
 const onSlideChange = (swiper: any) => {
   currentSlide.value = swiper.realIndex;

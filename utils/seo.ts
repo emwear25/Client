@@ -99,7 +99,10 @@ export function generateMetaDescription(
   // Colour/variant products often share one description. Lead with the
   // variant part of the name ("Кученце (сиво)") when the text doesn't
   // mention it, so every page gets a unique snippet.
-  const variant = productName?.split(/\s[–—-]\s/).slice(1).join(" – ").trim();
+  // A dash inside quotes („Строителни машини – синя“) belongs to the name.
+  const variant = /[„“”"]/.test(productName || "")
+    ? ""
+    : productName?.split(/\s[–—-]\s/).slice(1).join(" – ").trim();
   if (metaDesc && variant && !metaDesc.toLowerCase().includes(variant.toLowerCase())) {
     metaDesc = `${variant} – ${metaDesc}`;
   }

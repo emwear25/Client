@@ -55,6 +55,7 @@
 
       <!-- Products Grid -->
       <div v-else>
+        <h2 class="visually-hidden">Продукти</h2>
         <div class="products-grid">
           <CatalogProductCard
             v-for="product in products"
@@ -80,12 +81,15 @@
             <div class="spinner" />
           </div>
         </div>
+
+        <!-- Crawlable links to every page (infinite scroll alone hides products from Google) -->
+        <CatalogPagination :base="`/category/${slug}`" :page="initialPage" :pages="totalPages" />
       </div>
     </div>
 
     <!-- SEO copy + FAQ + occasion links (static content, utils/seoContent.ts) -->
     <SeoContent
-      v-if="seoContent"
+      v-if="seoContent && initialPage === 1"
       :sections="seoContent.sections"
       :faq="seoContent.faq"
       :related="seoContent.related"
@@ -109,7 +113,12 @@ import { useBreadcrumbs } from "~/composables/useBreadcrumbs";
 import { CATEGORY_SEO } from "~/utils/seoContent";
 import SeoContent from "~/components/common/sections/SeoContent.vue";
 
+// /category/:slug/page/:page renders this same page, starting at page N.
+// A path (not ?page=) because the ISR cache on Vercel can drop query params.
+definePageMeta({ alias: ["/category/:slug/page/:page(\\d+)"] });
+
 const route = useRoute();
+const initialPage = Number(route.params.page) || 1;
 
 // Make slug reactive so it updates on client-side navigation
 const slug = computed(() => route.params.slug as string);
@@ -225,8 +234,8 @@ const fetchCategoryPage = async (currentSlug: string, page: number, sort: string
 // Must run BEFORE the SEO/schema watchers below - during SSR they
 // only fire on registration, not on later state changes.
 const { data: initialData } = await useAsyncData(
-  `category-${slug.value}`,
-  () => fetchCategoryPage(slug.value, 1, sortBy.value),
+  `category-${slug.value}-${initialPage}`,
+  () => fetchCategoryPage(slug.value, initialPage, sortBy.value),
   { server: true, lazy: false }
 );
 
@@ -239,6 +248,9 @@ if (initialData.value) {
       fatal: true,
     });
   }
+  if (initialPage > 1 && !initialData.value.products.length) {
+    throw createError({ statusCode: 404, statusMessage: "Страницата не е намерена", fatal: true });
+  }
   category.value = initialData.value.category;
   products.value = initialData.value.products;
   currentPage.value = initialData.value.page;
@@ -249,7 +261,7 @@ if (initialData.value) {
 // Retry client-side if the SSR fetch failed (e.g. API blip)
 onMounted(() => {
   if (!initialData.value) {
-    fetchProducts();
+    fetchProducts(initialPage);
   }
 });
 
@@ -370,19 +382,23 @@ useInfiniteScroll({
 // ===== SEO =====
 // Registered once with getters (no useHead inside watchers - that stacked
 // duplicate head entries on every navigation).
+const pageSuffix = initialPage > 1 ? ` – страница ${initialPage}` : "";
+const pagePath = initialPage > 1 ? `/page/${initialPage}` : "";
+
 usePageSEO(() => {
   const cat = category.value;
   if (!cat) return null;
   const name = cat.displayName || cat.name;
   const content = CATEGORY_SEO[cat.slug];
   return {
-    title: content?.title || `${name} с бродирано име`,
-    description:
+    title: `${content?.title || `${name} с име`}${pageSuffix}`,
+    description: `${
       content?.description ||
       cat.description ||
-      `${name} с бродирано име от emWear. Изработка за 1–2 работни дни, доставка в цяла България. Разгледайте колекцията и поръчайте онлайн.`,
+      `${name} с име от emWear. Изработка за 1–2 работни дни, доставка в цяла България. Разгледайте колекцията и поръчайте онлайн.`
+    }${pageSuffix}`,
     image: products.value[0]?.images?.[0]?.url,
-    path: `/category/${cat.slug}`,
+    path: `/category/${cat.slug}${pagePath}`,
     type: "website",
   };
 });
@@ -401,7 +417,7 @@ useBreadcrumbs(() => {
 useHead(() => {
   const cat = category.value;
   if (!cat || !products.value?.length) return {};
-  const url = `https://www.emwear.bg/category/${cat.slug}`;
+  const url = `https://www.emwear.bg/category/${cat.slug}${pagePath}`;
   const name = cat.displayName || cat.name;
   return {
     script: [
@@ -489,7 +505,7 @@ watch(
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: $brand-hover;
+    color: $brand-text;
     margin-bottom: 0.9rem;
   }
 

@@ -6,7 +6,7 @@ $color-forest:      #2F3A2A; // brand ink / headings
 $color-linen:       #F7F3EE; // bg-1
 $color-porcelain:   #FAF9F7; // bg-2 / cards
 $color-pebble:      #D9D6CF; // borders
-$color-slate:       #6E7A6D; // secondary text
+$color-slate:       #5B675A; // secondary text (AA contrast on linen)
 $color-charcoal:    #2E2E2E; // primary text
 $color-white:       #FFFFFF;
 
@@ -38,6 +38,7 @@ $border-base:       $color-pebble;
 $brand:             $color-sage;
 $brand-ink:         $color-forest;
 $brand-hover:       $color-sage-deep;
+$brand-text:        #56694B; // sage dark enough for text (AA on linen/white)
 $brand-accent-1:    $color-blush;
 $brand-accent-2:    $color-powder;
 $brand-accent-3:    $color-honey;

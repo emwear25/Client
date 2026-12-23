@@ -139,19 +139,21 @@ export default defineNuxtConfig({
       link: [
         // Note: Canonical links are set per-page dynamically, not globally
         // See product/category/blog pages for canonical implementation
+        // The hero and product photos come from Cloudinary
+        { rel: "preconnect", href: "https://res.cloudinary.com" },
         // Preload critical fonts (discovered late via CSS otherwise)
         {
           rel: "preload",
           as: "font",
-          type: "font/ttf",
-          href: "/assets/fonts/Roboto-Regular.ttf",
+          type: "font/woff2",
+          href: "/fonts/Roboto-Regular.woff2",
           crossorigin: "anonymous",
         },
         {
           rel: "preload",
           as: "font",
-          type: "font/ttf",
-          href: "/assets/fonts/Outfit-SemiBold.ttf",
+          type: "font/woff2",
+          href: "/fonts/Roboto-Medium.woff2",
           crossorigin: "anonymous",
         },
         // Favicons
@@ -332,6 +334,9 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       routes: ["/", "/products", "/about", "/contact"],
+      // Listing pages 2+ stay on ISR; prerendering them would also freeze
+      // every product they link to until the next deploy
+      ignore: [/\/page\/\d+/],
       failOnError: false, // Don't fail build on 404s during prerendering
     },
   },
@@ -373,7 +378,10 @@ export default defineNuxtConfig({
     "/products/**": { ssr: true, isr: 300, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },
     "/category/**": { ssr: true, isr: 300, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },
     "/podaratsi": { ssr: true, isr: 3600, headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
+    "/ranitsi/**": { ssr: true, isr: 300, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },
     "/podaratsi/**": { ssr: true, isr: 300, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },
+    // File names carry no hash: long but not immutable
+    "/fonts/**": { headers: { "Cache-Control": "public, max-age=2592000, stale-while-revalidate=86400" } },
     // Private pages - no cache + noindex for search engines
     "/checkout": { prerender: false, headers: { "Cache-Control": "no-cache, no-store, must-revalidate", "X-Robots-Tag": "noindex, nofollow" } },
     "/checkout/**": { prerender: false, headers: { "Cache-Control": "no-cache, no-store, must-revalidate", "X-Robots-Tag": "noindex, nofollow" } },

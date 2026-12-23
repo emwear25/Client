@@ -1104,6 +1104,12 @@ const { trackViewContent, trackAddToCart: fbTrackAddToCart } = useFacebookPixel(
 // Track ViewContent on client-side when product page loads
 onMounted(() => {
   if (product.value) {
+    // Review request emails link here with ?review=1. Read from the address
+    // bar: the cached (ISR) page is rendered without the query.
+    if (new URLSearchParams(window.location.search).get("review") === "1") {
+      showReviewModal.value = true;
+    }
+
     // Get category name for tracking
     const categoryName = typeof product.value.category === 'object' 
       ? product.value.category.name 
@@ -1730,7 +1736,8 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
 
   &__link {
     color: $text-secondary;
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 
     &:hover {
       color: $brand-ink;
@@ -2027,12 +2034,12 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
 
   &--in {
     background: rgba(#10b981, 0.1);
-    color: #10b981;
+    color: #04694a;
   }
 
   &--out {
     background: rgba(#ef4444, 0.1);
-    color: #ef4444;
+    color: #b3261e;
   }
 }
 
@@ -2325,7 +2332,7 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
   }
 
   &__link {
-    color: $brand;
+    color: $brand-text;
     text-decoration: none;
     font-weight: 600;
     transition: all 0.2s ease;
@@ -2399,7 +2406,7 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
   &__price {
     font-size: 0.9rem;
     font-weight: 700;
-    color: $brand;
+    color: $brand-text;
     white-space: nowrap;
 
     &--gift {
@@ -2622,7 +2629,7 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
 
     &:hover {
       .pdp-accordion__title {
-        color: $brand;
+        color: $brand-text;
       }
     }
 
@@ -2761,12 +2768,12 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
 
   // Links
   a {
-    color: $brand;
+    color: $brand-text;
     text-decoration: underline;
     transition: color 0.2s;
 
     &:hover {
-      color: $brand-hover;
+      color: $brand-ink;
     }
   }
 

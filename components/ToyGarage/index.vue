@@ -5,6 +5,8 @@
         <NuxtLink :to="productLink" class="toy-garage__photo" aria-label="Персонализиран детски гараж с име">
           <img
             src="/img/home/toy-garage.webp"
+            srcset="/img/home/toy-garage-800.webp 800w, /img/home/toy-garage.webp 1100w"
+            sizes="(min-width: 768px) 50vw, 100vw"
             alt="Персонализиран детски гараж с име – целият комплект: гараж, кола, крик и инструменти"
             width="1100"
             height="1100"
@@ -15,6 +17,8 @@
         <img
           class="toy-garage__kit"
           src="/img/home/toy-garage-kit.webp"
+          srcset="/img/home/toy-garage-kit-400.webp 400w, /img/home/toy-garage-kit.webp 700w"
+          sizes="(min-width: 768px) 20vw, 38vw"
           alt="Дете завива болт на колата с отвертката от комплекта"
           width="700"
           height="700"
@@ -157,7 +161,7 @@ const points = [
     span {
       display: block;
       font-weight: 300;
-      color: $color-sage-deep;
+      color: $brand-text;
     }
   }
 

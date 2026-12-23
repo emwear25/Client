@@ -229,7 +229,7 @@ const testimonials: Testimonial[] = [
     font-family: $font-ui;
     font-size: 12px;
     font-weight: 500;
-    color: $brand-hover;
+    color: $brand-text;
     margin-bottom: 0.9rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;

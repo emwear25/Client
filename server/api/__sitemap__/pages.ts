@@ -1,6 +1,6 @@
 import { defineSitemapEventHandler } from '#imports';
 import type { SitemapUrlInput } from '@nuxtjs/sitemap/dist/runtime/types';
-import { LANDING_PAGES } from '../../../utils/seoContent';
+import { BAG_PAGES, LANDING_PAGES } from '../../../utils/seoContent';
 
 // Static pages sitemap source
 export default defineSitemapEventHandler(async () => {
@@ -25,6 +25,11 @@ export default defineSitemapEventHandler(async () => {
         },
         ...LANDING_PAGES.map((page) => ({
             loc: `/podaratsi/${page.slug}`,
+            changefreq: 'weekly' as const,
+            priority: 0.8,
+        })),
+        ...BAG_PAGES.map((page) => ({
+            loc: `/ranitsi/${page.slug}`,
             changefreq: 'weekly' as const,
             priority: 0.8,
         })),

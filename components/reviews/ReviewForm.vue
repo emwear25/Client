@@ -352,6 +352,10 @@ const formatDate = (dateString: string) => {
 };
 
 onMounted(() => {
+  // Order id from the review request email marks the review as a verified purchase
+  const orderId = new URLSearchParams(window.location.search).get("order");
+  if (orderId && /^[a-f0-9]{24}$/i.test(orderId)) formData.orderId = orderId;
+
   if (isAuthenticated.value) {
     fetchUserOrders();
   }

@@ -294,7 +294,7 @@ onMounted(() => {
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: $brand-hover;
+    color: $brand-text;
     margin-bottom: 0.9rem;
   }
 
@@ -517,7 +517,7 @@ onMounted(() => {
   &__price {
     font-size: 1rem;
     font-weight: 700;
-    color: $brand;
+    color: $brand-text;
 
     @include up(md) {
       font-size: 1.125rem;
@@ -540,7 +540,7 @@ onMounted(() => {
     align-items: center;
     gap: 0.5rem;
     padding: 0.875rem 2rem;
-    background: $brand;
+    background: $brand-ink;
     color: white;
     border: none;
     border-radius: 50px;
@@ -557,7 +557,7 @@ onMounted(() => {
     }
 
     &:hover {
-      background: darken($brand, 8%);
+      background: lighten($brand-ink, 8%);
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba($brand, 0.4);
 

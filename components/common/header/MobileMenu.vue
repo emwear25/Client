@@ -50,7 +50,7 @@
               @click="emit('close')"
             >
               <span class="mobile-menu__thumb">
-                <img :src="item.image" :alt="item.label" loading="lazy" />
+                <img :src="item.image" alt="" width="96" height="96" loading="lazy" fetchpriority="low" >
               </span>
               <span>{{ item.label }}</span>
             </NuxtLink>

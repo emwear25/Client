@@ -114,7 +114,7 @@ const faqs = [
         <li>София: 2-3 дни</li>
         <li>Други градове: 3-4 дни</li>
       </ul>
-      <p>При спешни поръчки, моля свържете се с нас на <a href="tel:+359894366008">+359 894 366 008</a></p>`
+      <p>При спешни поръчки, моля свържете се с нас на <a href="tel:+359890927520">+359 89 092 7520</a></p>`
   },
   {
     category: 'orders',
@@ -266,7 +266,7 @@ const faqs = [
       <ol>
         <li><strong>Не приемайте пратката</strong> ако опаковката е видимо повредена</li>
         <li><strong>Направете снимки</strong> на дефекта веднага след разопаковане</li>
-        <li><strong>Свържете се с нас</strong> на <a href="mailto:info@emwear.bg">info@emwear.bg</a> или <a href="tel:+359894366008">+359 894 366 008</a></li>
+        <li><strong>Свържете се с нас</strong> на <a href="mailto:info@emwear.bg">info@emwear.bg</a> или <a href="tel:+359890927520">+359 89 092 7520</a></li>
         <li><strong>Изпратете снимките</strong> и номера на поръчката</li>
       </ol>
       <p><strong>Ние ще:</strong></p>
@@ -474,9 +474,9 @@ useHead({
     }
 
     &--active {
-      background: $brand;
+      background: $brand-ink;
       color: white;
-      border-color: $brand;
+      border-color: $brand-ink;
     }
   }
 
@@ -588,7 +588,7 @@ useHead({
     }
 
     :deep(a) {
-      color: $brand;
+      color: $brand-text;
       text-decoration: none;
       font-weight: 600;
 
@@ -601,7 +601,7 @@ useHead({
   &__cta {
     margin-top: 4rem;
     padding: 2.5rem;
-    background: linear-gradient(135deg, $brand 0%, darken($brand, 10%) 100%);
+    background: linear-gradient(135deg, $brand-ink 0%, lighten($brand-ink, 10%) 100%);
     border-radius: 16px;
     text-align: center;
     color: white;
@@ -624,7 +624,7 @@ useHead({
     display: inline-block;
     padding: 0.875rem 2rem;
     background: white;
-    color: $brand;
+    color: $brand-ink;
     border-radius: 50px;
     font-weight: 700;
     text-decoration: none;

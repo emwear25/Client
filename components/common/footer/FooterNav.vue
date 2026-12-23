@@ -4,12 +4,12 @@
       <div class="footer-nav__section footer-nav__section--brand">
         <NuxtLink to="/" class="footer-nav__logo-link">
           <img
-            src="/logo-dark.png"
+            src="/logo-dark-300.webp"
             alt="emWear"
             class="footer-nav__logo-img"
             width="150"
-            height="45"
-            loading="eager"
+            height="75"
+            loading="lazy"
           />
         </NuxtLink>
         <p class="footer-nav__desc">Персонализирани подаръци с грижа и стил.</p>
@@ -19,13 +19,13 @@
           <span class="footer-nav__payments-text">Приемаме:</span>
           <div class="footer-nav__payment-icons">
             <div class="footer-nav__payment-icon" title="VISA">
-              <img src="/img/payments/visa.png" alt="VISA" loading="lazy" />
+              <img src="/img/payments/visa.png" alt="VISA" width="40" height="25" loading="lazy" />
             </div>
             <div class="footer-nav__payment-icon" title="Mastercard">
-              <img src="/img/payments/card.png" alt="Mastercard" loading="lazy" />
+              <img src="/img/payments/card.png" alt="Mastercard" width="40" height="25" loading="lazy" />
             </div>
             <div class="footer-nav__payment-icon" title="Apple Pay">
-              <img src="/img/payments/apple-pay.png" alt="Apple Pay" loading="lazy" />
+              <img src="/img/payments/apple-pay.png" alt="Apple Pay" width="40" height="25" loading="lazy" />
             </div>
           </div>
         </div>

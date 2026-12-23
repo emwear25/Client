@@ -49,29 +49,8 @@ usePageSEO({
 });
 
 // Organization and WebSite structured data is emitted globally in app.vue.
-// Preload only the LCP image (first hero slide, which is a CSS background
-// and therefore invisible to the preload scanner). Below-the-fold promo
-// banners must not compete for bandwidth with it.
-useHead({
-  link: [
-    {
-      rel: "preload",
-      as: "image",
-      href: "/img/slider/bags-kids-mobile.webp",
-      type: "image/webp",
-      media: "(max-width: 767px)",
-      fetchpriority: "high",
-    },
-    {
-      rel: "preload",
-      as: "image",
-      href: "/img/slider/bags-kids.webp",
-      type: "image/webp",
-      media: "(min-width: 768px)",
-      fetchpriority: "high",
-    },
-  ],
-});
+// The LCP image (first hero slide) is an <img fetchpriority="high"> with a
+// srcset, so the browser finds it on its own - no preload needed here.
 </script>
 
 <style lang="scss" scoped>

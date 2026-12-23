@@ -73,6 +73,7 @@
 
       <!-- Products Grid -->
       <div v-else>
+        <h2 class="visually-hidden">Продукти</h2>
         <div class="products-grid">
           <CatalogProductCard
             v-for="product in products"
@@ -98,6 +99,9 @@
             <div class="spinner" />
           </div>
         </div>
+
+        <!-- Crawlable links to every page (infinite scroll alone hides products from Google) -->
+        <CatalogPagination base="/products" :page="initialPage" :pages="totalPages" />
       </div>
     </div>
 
@@ -118,9 +122,16 @@ import { useErrorHandler } from "~/composables/useErrorHandler";
 import { usePageSEO } from "~/composables/useSEO";
 import { useInfiniteScroll } from "~/composables/useInfiniteScroll";
 
+// /products/page/:page renders this same page, starting at page N
+definePageMeta({ alias: ["/products/page/:page(\\d+)"] });
+
+const initialPage = Number(useRoute().params.page) || 1;
+const pageSuffix = initialPage > 1 ? ` – страница ${initialPage}` : "";
+
 usePageSEO({
-  title: "Продукти",
-  description: "Открийте персонализирани бродирани ранички, дрехи и аксесоари – с име и дизайн.",
+  title: `Всички детски подаръци с име${pageSuffix}`,
+  description: `Детски раници, халати, хавлии, кърпи, играчки и ключодържатели с името на детето. Изработка за 1–2 работни дни и доставка в цяла България.${pageSuffix}`,
+  path: initialPage > 1 ? `/products/page/${initialPage}` : "/products",
   type: "website",
 });
 
@@ -315,10 +326,10 @@ useInfiniteScroll({
 // product links (previously the HTML was an empty skeleton because the
 // data loaded in onMounted). "Load more" pages stay client-side.
 const { data: initialData } = await useAsyncData(
-  "products-listing",
+  `products-listing-${initialPage}`,
   async () => {
     const api = useApi();
-    const response = await api.get(`products?active=true&page=1&limit=12&sortBy=${sortBy.value}`);
+    const response = await api.get(`products?active=true&page=${initialPage}&limit=12&sortBy=${sortBy.value}`);
     return {
       products: Array.isArray(response?.data) ? response.data : [],
       page: response?.pagination?.page || 1,
@@ -329,6 +340,9 @@ const { data: initialData } = await useAsyncData(
 );
 
 if (initialData.value) {
+  if (initialPage > 1 && !initialData.value.products.length) {
+    throw createError({ statusCode: 404, statusMessage: "Страницата не е намерена", fatal: true });
+  }
   products.value = initialData.value.products;
   currentPage.value = initialData.value.page;
   totalPages.value = initialData.value.pages;
@@ -338,7 +352,7 @@ if (initialData.value) {
 // Retry client-side if the SSR fetch failed (e.g. API blip)
 onMounted(() => {
   if (!initialData.value) {
-    fetchProducts();
+    fetchProducts(initialPage);
   }
 });
 </script>

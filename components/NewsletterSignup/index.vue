@@ -31,6 +31,9 @@
             <input
               v-model="email"
               type="email"
+              name="email"
+              autocomplete="email"
+              aria-label="Вашият имейл"
               placeholder="вашия@имейл.com"
               class="newsletter__input"
               required
@@ -181,7 +184,7 @@ const handleSubmit = async () => {
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: $brand-hover;
+    color: $brand-text;
     margin-bottom: 0.9rem;
   }
 

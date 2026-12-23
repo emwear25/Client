@@ -308,6 +308,9 @@ export const useAuthStore = defineStore("auth", () => {
       // Try cookie-based auth first (for Google OAuth users)
       try {
         const response = await $fetch(`${getApiUrl()}/me`, {
+          // Without a token this may just be a guest: ask for a plain "no user"
+          // answer instead of a 401 error on every page view
+          query: accessToken.value ? {} : { guest: 1 },
           credentials: "include", // Include cookies - CRITICAL for Google OAuth
           headers: accessToken.value
             ? {
@@ -315,6 +318,11 @@ export const useAuthStore = defineStore("auth", () => {
               }
             : {},
         });
+
+        if (response.success && response.data && !response.data.user) {
+          user.value = null;
+          return { success: false };
+        }
 
         if (response.success && response.data) {
           user.value = response.data.user;

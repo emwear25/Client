@@ -2,11 +2,11 @@
   <div class="site-header__logo">
     <NuxtLink to="/" class="site-header__logo-link">
       <img
-        src="/logo-dark.png"
+        src="/logo-dark-300.webp"
         alt="emWear"
         class="site-header__logo-img"
         width="150"
-        height="45"
+        height="75"
         loading="eager"
       />
     </NuxtLink>

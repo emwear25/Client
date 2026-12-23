@@ -17,6 +17,8 @@
           <div class="category-promos__image-wrapper">
             <img
               :src="category.image"
+              :srcset="`${category.image.replace('.webp', '-800.webp')} 800w, ${category.image} 1024w`"
+              sizes="(min-width: 992px) 33vw, (min-width: 560px) 50vw, 100vw"
               :alt="category.title"
               class="category-promos__image"
               width="800"
@@ -91,7 +93,7 @@ const categories: CategoryPromo[] = [
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #9eb291;
+    color: #56694b;
     margin-bottom: 0.9rem;
   }
 
@@ -110,7 +112,7 @@ const categories: CategoryPromo[] = [
     font-size: 15px;
     font-weight: 300;
     letter-spacing: 0.01em;
-    color: #7a7a7a;
+    color: #5b675a;
     margin: 0;
   }
 
