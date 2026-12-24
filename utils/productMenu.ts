@@ -32,7 +32,7 @@ export const productMenuGroups: ProductMenuGroup[] = [
   {
     title: "Кръщене",
     items: [
-      { label: "Всичко за кръщене", to: "/category/krashtene", image: "/img/menu/krashtene.jpg" },
+      { label: "Всичко за кръщене", to: "/category/krashtene", image: "/img/menu/krashtene-2.jpg" },
     ],
   },
   {
