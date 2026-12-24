@@ -47,7 +47,9 @@ export default defineEventHandler(async (event) => {
 
   const items = res.data.filter(p => p.slug && p.images?.length && p.price > 0).map((p) => {
     const cat = typeof p.category === 'object' ? p.category : undefined
-    const gpc = cat?.googleProductCategory || (cat ? fallbackCategory[cat.slug] : undefined)
+    const gpc = p.slug.startsWith('magniti-')
+      ? 'Home & Garden > Decor > Refrigerator Magnets'
+      : cat?.googleProductCategory || (cat ? fallbackCategory[cat.slug] : undefined)
     const imgs = p.images!.map(i => image(i.url))
     const sale = p.compareAt && p.compareAt > p.price
     const desc = toPlainText(p.description) || p.name
