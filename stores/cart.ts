@@ -115,30 +115,35 @@ export const useCartStore = defineStore("cart", () => {
   });
 
   // Actions
-  const addItem = (product: Omit<CartItem, "quantity">, quantity = 1) => {
-    // Generate embroidery key for matching - items with different embroidery are different items
-    const getEmbroideryKey = (emb: CartItem['embroidery']) => {
-      if (!emb) return '';
-      return JSON.stringify({
-        method: emb.method || 'embroidery',
-        name: emb.name || '',
-        customFields: emb.customFields || {},
-        pricedOptions: emb.pricedOptions?.map(o => o.name).sort() || [],
-      });
-    };
-
-    const productEmbKey = getEmbroideryKey(product.embroidery);
-
-    const existingItem = items.value.find(
+  // Same product, options and personalization. Two bags with different names
+  // (or different notes) are separate lines
+  type CartLine = Pick<CartItem, "id" | "size" | "color" | "embroidery">;
+  const getEmbroideryKey = (emb: CartItem["embroidery"]) => {
+    if (!emb) return "";
+    return JSON.stringify({
+      method: emb.method || "embroidery",
+      name: emb.name || "",
+      notes: emb.notes || "",
+      customFields: emb.customFields || {},
+      pricedOptions: emb.pricedOptions?.map((o) => o.name).sort() || [],
+    });
+  };
+  const findLine = (line: CartLine) => {
+    const embroideryKey = getEmbroideryKey(line.embroidery);
+    return items.value.findIndex(
       (item) =>
-        item.id === product.id &&
-        item.size === product.size &&
-        item.color === product.color &&
-        getEmbroideryKey(item.embroidery) === productEmbKey
+        item.id === line.id &&
+        item.size === line.size &&
+        item.color === line.color &&
+        getEmbroideryKey(item.embroidery) === embroideryKey
     );
+  };
 
-    if (existingItem) {
-      existingItem.quantity += quantity;
+  const addItem = (product: Omit<CartItem, "quantity">, quantity = 1) => {
+    const index = findLine(product);
+
+    if (index > -1) {
+      items.value[index].quantity += quantity;
     } else {
       items.value.push({
         ...product,
@@ -148,10 +153,8 @@ export const useCartStore = defineStore("cart", () => {
     persist();
   };
 
-  const removeItem = (id: string, size?: string, color?: string) => {
-    const index = items.value.findIndex(
-      (item) => item.id === id && item.size === size && item.color === color
-    );
+  const removeItem = (line: CartLine) => {
+    const index = findLine(line);
 
     if (index > -1) {
       items.value.splice(index, 1);
@@ -159,16 +162,14 @@ export const useCartStore = defineStore("cart", () => {
     }
   };
 
-  const updateQuantity = (id: string, quantity: number, size?: string, color?: string) => {
-    const item = items.value.find(
-      (item) => item.id === id && item.size === size && item.color === color
-    );
+  const updateQuantity = (line: CartLine, quantity: number) => {
+    const index = findLine(line);
 
-    if (item) {
+    if (index > -1) {
       if (quantity <= 0) {
-        removeItem(id, size, color);
+        removeItem(line);
       } else {
-        item.quantity = quantity;
+        items.value[index].quantity = quantity;
         persist();
       }
     }

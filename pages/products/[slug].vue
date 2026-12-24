@@ -247,19 +247,13 @@
               <!-- Embroidery Customization -->
               <div v-if="personalizationMethods.length > 0" class="pdp-custom">
                 <div class="pdp-custom__item">
-                  <input
-                    id="embroidery-enable"
-                    v-model="embroideryEnabled"
-                    type="checkbox"
-                    class="pdp-custom__checkbox"
-                  />
-                  <label for="embroidery-enable" class="pdp-custom__label">
-                    <img src="/img/embroidered.svg" alt="Персонализация" class="pdp-custom__icon" />
+                  <div class="pdp-custom__label">
+                    <img src="/img/embroidered.svg" alt="" class="pdp-custom__icon" />
                     {{ personalizationMethods.length > 1 ? "Добави персонализирано име" : `Добави ${personalizationNoun.toLowerCase()}` }}
                     <span v-if="personalizationMethods.length === 1 && personalizationMethods[0].price > 0" class="pdp-custom__method-price">
                       {{ formatMethodPrice(personalizationMethods[0].price) }}
                     </span>
-                  </label>
+                  </div>
                 </div>
 
                 <div v-if="embroideryEnabled" class="pdp-custom__fields">
@@ -285,19 +279,25 @@
                   
                   <!-- Standard Name Field (shows if no NON-checkbox category-specific fields) -->
                   <div v-if="personalizationFields.filter(f => f.type !== 'checkbox').length === 0" class="pdp-custom__field">
-                    <label class="pdp-custom__field-label">{{ nameFieldLabel }}</label>
+                    <label for="pdp-name" class="pdp-custom__field-label"
+                      >{{ nameFieldLabel }} <span class="pdp-custom__required">*</span></label
+                    >
                     <input
+                      id="pdp-name"
                       v-model="embroideryName"
                       type="text"
                       placeholder="Въведете име"
                       class="pdp-custom__input"
                       :class="{ 'pdp-custom__input--error': embroideryError }"
-                      maxlength="15"
+                      :maxlength="isBackpackProduct ? 40 : 15"
                       required
                       @blur="validateEmbroidery"
                     />
-                    <span v-if="embroideryError" class="pdp-custom__error">{{
+                    <span v-if="embroideryError" class="pdp-custom__error" role="alert">{{
                       embroideryError
+                    }}</span>
+                    <span class="pdp-custom__hint" role="status">{{
+                      longBagNameNotice(embroideryName, isBackpackProduct)
                     }}</span>
                   </div>
                   
@@ -424,6 +424,21 @@
                     </span>
                     <span v-else class="pdp-addon__price">+{{ formatMoney(a.price) }}</span>
                   </label>
+                  <div v-if="selectedAddOns[a._id] && carriesName(a)" class="pdp-addon__name">
+                    <label :for="`addon-name-${a._id}`" class="pdp-custom__field-label"
+                      >Име върху допълнението <span class="pdp-custom__required">*</span></label
+                    >
+                    <input
+                      :id="`addon-name-${a._id}`"
+                      :value="addOnName(a._id)"
+                      type="text"
+                      placeholder="Въведете име"
+                      maxlength="15"
+                      class="pdp-custom__input"
+                      :class="{ 'pdp-custom__input--error': addOnNameError && !addOnName(a._id).trim() }"
+                      @input="addOnNames[a._id] = ($event.target as HTMLInputElement).value"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -496,7 +511,7 @@
                       d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
                     />
                   </svg>
-                  <span>Лесно връщане до 30 дни</span>
+                  <span>Изделия с име: връщане при дефект до 14 дни</span>
                 </div>
                 <div class="pdp-trust__item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -625,7 +640,10 @@
                 </div>
                 <div class="pdp-shipping__item">
                   <strong>Връщане</strong>
-                  <p>Лесно връщане до 30 дни от получаване</p>
+                  <p>
+                    Изделия с име се връщат само при дефект или грешка от наша страна, до 14 дни от
+                    получаването
+                  </p>
                 </div>
               </div>
             </div>
@@ -658,7 +676,7 @@
                 <div class="pdp-faq__item">
                   <strong>Мога ли да върна персонализиран продукт?</strong>
                   <p>
-                    Персонализираните продукти могат да бъдат върнати само при производствен дефект
+                    Само при дефект или грешка от наша страна, до 14 дни от получаването
                   </p>
                 </div>
                 <div class="pdp-faq__item">
@@ -721,6 +739,7 @@ import { useBreadcrumbs } from "~/composables/useBreadcrumbs";
 import { cloudinaryUrl } from "~/utils/image";
 import { useMarkdown } from "~/composables/useMarkdown";
 import { BLACK_FRIDAY_ACTIVE } from "~/utils/blackFriday";
+import { carriesName, focusFirstError, longBagNameNotice } from "~/utils/nameRules";
 import { useCurrency } from "~/composables/useCurrency";
 import ReviewStats from "~/components/reviews/ReviewStats.vue";
 import ProductReviews from "~/components/reviews/ProductReviews.vue";
@@ -822,6 +841,10 @@ const product = ref<Product | null>(null);
 // personalization box; checking one adds it to the cart with this product.
 const addOnSuggestions = ref<any[]>([]);
 const selectedAddOns = ref<Record<string, boolean>>({});
+// Starts as the name on the main product until the customer types another one
+const addOnNames = ref<Record<string, string>>({});
+const addOnNameError = ref(false);
+const addOnName = (id: string) => addOnNames.value[id] ?? embroideryName.value;
 
 const addOnImage = (a: any): string =>
   a?.images?.[0]?.url || a?.colorImages?.[0]?.images?.[0]?.url || "/img/placeholder.png";
@@ -833,6 +856,8 @@ const fetchAddOnSuggestions = async (id: string) => {
     addOnSuggestions.value =
       res?.success && res.data ? res.data.filter((p: any) => (p.stock ?? 0) > 0) : [];
     selectedAddOns.value = {};
+    addOnNames.value = {};
+    addOnNameError.value = false;
   } catch {
     addOnSuggestions.value = [];
   }
@@ -852,7 +877,8 @@ const selectedColor = ref<string>("");
 const selectedSize = ref<string>("");
 
 // Embroidery state
-const embroideryEnabled = ref(false);
+// Every product that can carry a name must have one (owner rule, 2026-12-24)
+const embroideryEnabled = computed(() => personalizationMethods.value.length > 0);
 const selectedMethod = ref<string>("");
 
 // Non-embroidery categories (printed / 3D-raised name, NOT stitched):
@@ -960,9 +986,9 @@ const validateEmbroidery = () => {
   
   // Validate embroideryName if there are NO non-checkbox category-specific personalization fields
   // (i.e., category has only checkbox optionals or no fields at all)
-  if (embroideryEnabled.value && nonCheckboxFields.length === 0 && !embroideryName.value.trim()) {
-    embroideryError.value = "Това поле е задължително.";
-    isValid = false;
+  if (embroideryEnabled.value && nonCheckboxFields.length === 0) {
+    embroideryError.value = embroideryName.value.trim() ? "" : "Моля, въведете име.";
+    if (embroideryError.value) isValid = false;
   } else {
     embroideryError.value = "";
   }
@@ -1475,7 +1501,13 @@ const addToCart = () => {
   }
 
   // Validate embroidery if enabled
-  if (embroideryEnabled.value && !validateEmbroidery()) {
+  addOnNameError.value = addOnSuggestions.value.some(
+    (a) => selectedAddOns.value[a._id] && carriesName(a) && !addOnName(a._id).trim(),
+  );
+  const nameIsValid = !embroideryEnabled.value || validateEmbroidery();
+  if (!nameIsValid || addOnNameError.value) {
+    useToast().error("Моля, попълнете полетата със звездичка", 3000);
+    focusFirstError(".pdp-custom__input--error");
     return;
   }
 
@@ -1545,6 +1577,13 @@ const addToCart = () => {
         price: a.price,
         image: addOnImage(a),
         category: a.category && typeof a.category === "object" ? a.category : undefined,
+        embroidery: carriesName(a)
+          ? {
+              method: a.customEmbroidery ? "embroidery" : "print",
+              methodLabel: a.customEmbroidery ? undefined : "Персонализация",
+              name: addOnName(a._id).trim(),
+            }
+          : undefined,
       },
       1,
     );
@@ -2216,6 +2255,14 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
     font-weight: 600;
   }
   
+  &__hint {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: $color-slate;
+    margin-top: 0.25rem;
+  }
+
   &__optional {
     color: #888;
     font-weight: 400;
@@ -2353,6 +2400,7 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
 
   &__item {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
     padding: 0.7rem 0.9rem;
@@ -2364,6 +2412,10 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
     &:hover {
       border-color: $brand;
     }
+  }
+
+  &__name {
+    flex-basis: 100%;
   }
 
   &__checkbox {

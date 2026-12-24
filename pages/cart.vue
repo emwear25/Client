@@ -50,7 +50,7 @@
             <TransitionGroup name="cart-item" tag="div" class="cart-items-list">
               <article
                 v-for="item in cartStore.items"
-                :key="`${item.id}-${item.size}-${item.color}`"
+                :key="`${item.id}-${item.size}-${item.color}-${item.embroidery?.name}-${item.embroidery?.notes}`"
                 class="cart-item"
               >
                 <!-- Product Image -->
@@ -288,24 +288,24 @@ const formatPrice = (price: number): string => {
 
 // Quantity controls
 const incrementQuantity = (item: any) => {
-  cartStore.updateQuantity(item.id, item.quantity + 1, item.size, item.color);
+  cartStore.updateQuantity(item, item.quantity + 1);
 };
 
 const decrementQuantity = (item: any) => {
   if (item.quantity > 1) {
-    cartStore.updateQuantity(item.id, item.quantity - 1, item.size, item.color);
+    cartStore.updateQuantity(item, item.quantity - 1);
   }
 };
 
 const updateQuantityInput = (event: Event, item: any) => {
   const target = event.target as HTMLInputElement;
   const newQuantity = parseInt(target.value) || 1;
-  cartStore.updateQuantity(item.id, Math.max(1, newQuantity), item.size, item.color);
+  cartStore.updateQuantity(item, Math.max(1, newQuantity));
 };
 
 const removeItem = (item: any) => {
   if (confirm(`Сигурни ли сте, че искате да премахнете "${item.name}" от количката?`)) {
-    cartStore.removeItem(item.id, item.size, item.color);
+    cartStore.removeItem(item);
   }
 };
 

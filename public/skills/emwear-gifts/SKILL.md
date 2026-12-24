@@ -38,8 +38,10 @@ emWear makes each item to order with the child's name. The shop is in Bulgarian,
 
 Ask the customer for:
 
-- the child's name, spelled exactly as it should appear, in Cyrillic or Latin letters (12 letters or fewer always fit);
+- the child's name, spelled exactly as it should appear, in Cyrillic or Latin letters;
 - size and colour, where the product page offers a choice.
+
+Name length: up to 10 letters on a backpack, up to 12 characters on other items. A longer name on a backpack can still be ordered; the shop then contacts the customer about the details. The name is required for every product that carries one.
 
 Repeat the spelling back before the customer orders. A personalised item cannot be returned because of a name the customer misspelled.
 

@@ -70,18 +70,12 @@
           </div>
 
           <!-- Embroidery Customization -->
-          <div v-if="product?.customEmbroidery" class="qv__custom">
+          <div v-if="embroideryEnabled" class="qv__custom">
             <div class="qv__custom-item">
-              <input
-                id="qv-embroidery-enable"
-                v-model="embroideryEnabled"
-                type="checkbox"
-                class="qv__custom-checkbox"
-              />
-              <label for="qv-embroidery-enable" class="qv__custom-label">
-                <img src="/img/embroidered.svg" alt="Персонализация" class="qv__custom-icon" />
+              <div class="qv__custom-label">
+                <img src="/img/embroidered.svg" alt="" class="qv__custom-icon" />
                 {{ addNameLabel }}
-              </label>
+              </div>
             </div>
 
             <div v-if="embroideryEnabled" class="qv__custom-fields">
@@ -91,18 +85,20 @@
               
               <!-- Standard Name Field (shows if no NON-checkbox category-specific fields) -->
               <div v-if="personalizationFields.filter(f => f.type !== 'checkbox').length === 0" class="qv__custom-field">
-                <label class="qv__custom-field-label">{{ nameFieldLabel }} <span class="qv__custom-required">*</span></label>
+                <label for="qv-name" class="qv__custom-field-label">{{ nameFieldLabel }} <span class="qv__custom-required">*</span></label>
                 <input
+                  id="qv-name"
                   v-model="embroideryName"
                   type="text"
                   placeholder="Въведете име"
                   class="qv__custom-input"
                   :class="{ 'qv__custom-input--error': embroideryError }"
-                  maxlength="15"
+                  :maxlength="isBackpack ? 40 : 15"
                   required
                   @blur="validateEmbroidery"
                 />
-                <span v-if="embroideryError" class="qv__custom-error">{{ embroideryError }}</span>
+                <span v-if="embroideryError" class="qv__custom-error" role="alert">{{ embroideryError }}</span>
+                <span class="qv__custom-hint" role="status">{{ longBagNameNotice(embroideryName, isBackpack) }}</span>
               </div>
               
               <!-- Category-Specific Personalization Fields (exclude checkboxes) -->
@@ -196,7 +192,7 @@
           <!-- USP List -->
           <ul class="qv__usp">
             <li>✓ Безплатна доставка над €80</li>
-            <li>✓ Лесно връщане до 30 дни</li>
+            <li>✓ Изделия с име: връщане при дефект до 14 дни</li>
             <li>✓ Безопасни материали</li>
           </ul>
 
@@ -220,6 +216,7 @@ import { useCartStore } from "~/stores/cart";
 import { useToast } from "~/composables/useToast";
 import { useCurrency } from "~/composables/useCurrency";
 import { useFacebookPixel } from "~/composables/useFacebookPixel";
+import { carriesName, focusFirstError, longBagNameNotice } from "~/utils/nameRules";
 
 interface ProductImage {
   url: string;
@@ -245,6 +242,7 @@ interface Product {
   stock: number;
   variants?: Variant[];
   weight?: number;
+  personalizationMethods?: Array<{ type: "embroidery" | "print"; label?: string; enabled?: boolean }>;
   customEmbroidery?: boolean;
   category?: {
     _id?: string;
@@ -278,7 +276,9 @@ const selectedColor = ref<string>("");
 const selectedSize = ref<string>("");
 
 // Embroidery state
-const embroideryEnabled = ref(false);
+// Every product that can carry a name must have one (owner rule, 2026-12-24)
+const nameMethod = computed(() => props.product?.personalizationMethods?.find((m) => m.enabled !== false));
+const embroideryEnabled = computed(() => carriesName(props.product));
 const embroideryName = ref("");
 const embroideryError = ref("");
 const embroideryNotes = ref("");
@@ -304,6 +304,11 @@ const pricedOptionsTotal = computed(() => {
   return total;
 });
 
+const isBackpack = computed(() => {
+  const category = props.product?.category;
+  return Boolean(category && typeof category === "object" && category.slug === "kids-bags");
+});
+
 // Computed: Get personalization fields from category
 const personalizationFields = computed(() => {
   if (!props.product?.category || typeof props.product.category !== 'object') return [];
@@ -327,7 +332,6 @@ watch(
     if (!newProduct) {
       selectedColor.value = "";
       selectedSize.value = "";
-      embroideryEnabled.value = false;
       embroideryName.value = "";
       embroideryError.value = "";
       return;
@@ -348,7 +352,6 @@ watch(
     }
 
     // Reset embroidery
-    embroideryEnabled.value = false;
     embroideryName.value = "";
     embroideryError.value = "";
     embroideryNotes.value = "";
@@ -382,9 +385,9 @@ const validateEmbroidery = () => {
   const nonCheckboxFields = personalizationFields.value.filter((f: any) => f.type !== 'checkbox');
   
   // Validate name field if there are NO non-checkbox category-specific fields
-  if (embroideryEnabled.value && nonCheckboxFields.length === 0 && !embroideryName.value.trim()) {
-    embroideryError.value = "Това поле е задължително.";
-    isValid = false;
+  if (embroideryEnabled.value && nonCheckboxFields.length === 0) {
+    embroideryError.value = embroideryName.value.trim() ? "" : "Моля, въведете име.";
+    if (embroideryError.value) isValid = false;
   } else {
     embroideryError.value = "";
   }
@@ -516,6 +519,8 @@ const addToCart = () => {
 
   // Validate embroidery if enabled
   if (embroideryEnabled.value && !validateEmbroidery()) {
+    toast.error("Моля, попълнете полетата със звездичка", 3000);
+    focusFirstError(".qv__custom-input--error");
     return;
   }
 
@@ -547,6 +552,8 @@ const addToCart = () => {
   // Prepare embroidery data if enabled
   const embroidery = embroideryEnabled.value
     ? {
+        method: nameMethod.value?.type || "embroidery",
+        methodLabel: nameMethod.value?.label || undefined,
         name: embroideryName.value.trim() || undefined,
         color: undefined,
         font: undefined,
@@ -870,6 +877,14 @@ const addToCart = () => {
       border-bottom-color: $error;
       border-bottom-width: 2px;
     }
+  }
+
+  &__custom-hint {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: $color-slate;
+    margin-top: 0.25rem;
   }
 
   &__custom-error {

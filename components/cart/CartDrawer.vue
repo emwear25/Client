@@ -48,7 +48,7 @@
           <div v-else class="cart-drawer__items">
             <div
               v-for="item in cartStore.items"
-              :key="`${item.id}-${item.size}-${item.color}`"
+              :key="`${item.id}-${item.size}-${item.color}-${item.embroidery?.name}-${item.embroidery?.notes}`"
               class="cart-item"
             >
               <NuxtImg
@@ -107,7 +107,7 @@
                       class="cart-item__qty-btn"
                       :disabled="item.quantity <= 1"
                       @click="
-                        cartStore.updateQuantity(item.id, item.quantity - 1, item.size, item.color)
+                        cartStore.updateQuantity(item, item.quantity - 1)
                       "
                     >
                       −
@@ -116,7 +116,7 @@
                     <button
                       class="cart-item__qty-btn"
                       @click="
-                        cartStore.updateQuantity(item.id, item.quantity + 1, item.size, item.color)
+                        cartStore.updateQuantity(item, item.quantity + 1)
                       "
                     >
                       +
@@ -130,7 +130,7 @@
               <button
                 class="cart-item__remove"
                 aria-label="Премахни"
-                @click="cartStore.removeItem(item.id, item.size, item.color)"
+                @click="cartStore.removeItem(item)"
               >
                 ×
               </button>
@@ -196,6 +196,7 @@ import { useRouter } from "vue-router";
 import { useToast } from "~/composables/useToast";
 import { useCurrency } from "~/composables/useCurrency";
 import { useApi } from "~/composables/useApi";
+import { carriesName } from "~/utils/nameRules";
 
 const { formatMoney } = useCurrency();
 
@@ -260,6 +261,13 @@ watch(
 );
 
 const addAddOn = (p: any) => {
+  // The name is entered on the product page
+  if (carriesName(p) && p.slug) {
+    cartStore.closeCart();
+    router.push(`/products/${p.slug}`);
+    return;
+  }
+
   const category =
     p.category && typeof p.category === "object"
       ? {
