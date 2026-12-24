@@ -74,6 +74,7 @@
 </template>
 
 <script setup lang="ts">
+import { CHRISTMAS_SHOP_OPEN } from "~/utils/seasons";
 import { useCookieConsent } from "~/composables/useCookieConsent";
 
 interface NavigationLink {
@@ -86,7 +87,10 @@ const { openSettings } = useCookieConsent();
 const collectionLinks: NavigationLink[] = [
   { name: "Продукти", path: "/products" },
   { name: "Подаръци по повод", path: "/podaratsi" },
-  { name: "Коледни подаръци", path: "/podaratsi/koledni-podaratsi-s-ime" },
+  { name: "Кръщене", path: "/category/krashtene" },
+  ...(CHRISTMAS_SHOP_OPEN
+    ? [{ name: "Коледни подаръци", path: "/podaratsi/koledni-podaratsi-s-ime" }]
+    : []),
   { name: "Промоции", path: "/sales" },
   { name: "Блог", path: "/blog" },
 ];

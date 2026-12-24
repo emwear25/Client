@@ -2,6 +2,8 @@
 // and the mobile menu (MobileMenu). Not API-driven, so it stays consistent,
 // excludes empty categories, and renders without the backend.
 
+import { CHRISTMAS_SHOP_OPEN } from "./seasons";
+
 export interface ProductMenuItem {
   label: string;
   to: string;
@@ -13,16 +15,24 @@ export interface ProductMenuGroup {
   items: ProductMenuItem[];
 }
 
+const christmasGroup: ProductMenuGroup = {
+  title: "Коледа",
+  items: [
+    {
+      label: "Коледни орнаменти",
+      to: "/category/personalizirani-koledni-ornamenti",
+      image:
+        "https://res.cloudinary.com/dynggmi04/image/upload/f_auto,q_auto,c_fill,w_240,h_240/v1795000279/emwear/products/szpyxn4iel56guzvrqwq.png",
+    },
+  ],
+};
+
 export const productMenuGroups: ProductMenuGroup[] = [
+  ...(CHRISTMAS_SHOP_OPEN ? [christmasGroup] : []),
   {
-    title: "Коледа",
+    title: "Кръщене",
     items: [
-      {
-        label: "Коледни орнаменти",
-        to: "/category/personalizirani-koledni-ornamenti",
-        image:
-          "https://res.cloudinary.com/dynggmi04/image/upload/f_auto,q_auto,c_fill,w_240,h_240/v1795000279/emwear/products/szpyxn4iel56guzvrqwq.png",
-      },
+      { label: "Всичко за кръщене", to: "/category/krashtene", image: "/img/menu/krashtene.jpg" },
     ],
   },
   {

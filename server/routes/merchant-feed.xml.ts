@@ -29,6 +29,7 @@ const fallbackCategory: Record<string, string> = {
   'kids-blankets': 'Home & Garden > Linens & Bedding > Bedding > Blankets',
   'keychains': 'Apparel & Accessories > Handbag & Wallet Accessories > Keychains',
   'personalizirani-koledni-ornamenti': 'Home & Garden > Decor > Seasonal & Holiday Decorations > Holiday Ornaments',
+  'krashtene': 'Home & Garden > Decor > Home Fragrance Accessories > Candle Holders',
   'personalizirani-plusheni-igrachki': 'Toys & Games > Toys > Dolls, Playsets & Toy Figures > Stuffed Animals',
   'personalizirani-gergefi': 'Home & Garden > Decor > Artwork',
 }

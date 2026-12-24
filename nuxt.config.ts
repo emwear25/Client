@@ -1,3 +1,4 @@
+import { CHRISTMAS_SHOP_OPEN } from "./utils/seasons";
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const agentCatalogHeaders = {
   "Content-Type": "application/ai-catalog+json; charset=utf-8",
@@ -381,6 +382,14 @@ export default defineNuxtConfig({
 
   // SEO and performance
   routeRules: {
+    // Off season the ornaments page leads to the Christmas gifts page (temporary, so Google keeps it)
+    ...(CHRISTMAS_SHOP_OPEN
+      ? {}
+      : {
+          "/category/personalizirani-koledni-ornamenti": {
+            redirect: { to: "/podaratsi/koledni-podaratsi-s-ime", statusCode: 302 },
+          },
+        }),
     // Static pages - pre-render for better SEO (shorter cache for faster updates)
     "/": { prerender: true, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },
     "/about": { prerender: true, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },

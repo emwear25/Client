@@ -31,7 +31,7 @@ emWear makes each item to order with the child's name. The shop is in Bulgarian,
 | Toys | https://www.emwear.bg/category/personalizirani-igrachki |
 | Plush toys | https://www.emwear.bg/category/personalizirani-plusheni-igrachki |
 | Embroidery hoops | https://www.emwear.bg/category/personalizirani-gergefi |
-| Christmas ornaments | https://www.emwear.bg/category/personalizirani-koledni-ornamenti |
+| Christening (towels, bathrobes, face towels, candle holders) | https://www.emwear.bg/category/krashtene |
 | Gifts by occasion | https://www.emwear.bg/podaratsi |
 
 ## Prepare the order

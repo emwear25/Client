@@ -48,7 +48,7 @@
           <div v-else class="cart-drawer__items">
             <div
               v-for="item in cartStore.items"
-              :key="`${item.id}-${item.size}-${item.color}-${item.embroidery?.name}-${item.embroidery?.notes}`"
+              :key="`${item.id}-${item.size}-${item.color}-${item.embroidery?.name}-${item.embroidery?.color}-${item.embroidery?.notes}`"
               class="cart-item"
             >
               <NuxtImg
@@ -73,6 +73,9 @@
                   <template v-if="item.embroidery">
                     <span v-if="item.embroidery.name" class="cart-item__attr cart-item__attr--embroidery">
                       🧵 {{ item.embroidery.methodLabel || (item.embroidery.method === 'print' ? 'Печат' : 'Бродерия') }}: {{ item.embroidery.name }}
+                    </span>
+                    <span v-if="item.embroidery.color" class="cart-item__attr cart-item__attr--embroidery">
+                      Цвят на бродерията: {{ item.embroidery.color }}
                     </span>
                     <!-- Custom Fields (skip boolean values - those are checkbox options) -->
                     <template v-if="item.embroidery.customFields">

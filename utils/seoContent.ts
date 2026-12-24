@@ -8,6 +8,8 @@
  * Paragraph strings may contain simple inline HTML (<a>, <strong>) only.
  */
 
+import { CHRISTMAS_SHOP_OPEN } from "./seasons";
+
 export interface SeoSection {
   heading: string;
   paragraphs: string[];
@@ -323,6 +325,37 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     related: ["podarak-za-rozhden-den", "koledni-podaratsi-s-ime"],
   },
 
+  krashtene: {
+    title: "Кръщене – хавлии, халати и свещници с име",
+    description:
+      "Всичко за кръщене с името на детето: бяла хавлия, халат и кърпа за лице с бродирано кръстче, гълъб или ангелски крила и свещник за кръщелната свещ.",
+    h1: "Всичко за кръщене с име",
+    intro:
+      "Хавлия, халат, кърпа за лице и свещник с един и същ мотив и името на детето – в златисто, бебешко синьо или бебешко розово.",
+    sections: [
+      {
+        heading: "Как да съберете комплект за кръщене",
+        paragraphs: [
+          "Изберете мотив – кръстче с маслинова клонка, гълъб или ангелски крила – и цвят. Всички изделия с един мотив си подхождат, затова можете да започнете от хавлията и да добавите халат, кърпа за лице и свещник.",
+        ],
+        bullets: [
+          "<strong>Хавлия с качулка</strong> – 90 × 90 см, за след потапянето в купела",
+          "<strong>Детски халат</strong> – детето го носи и дълго след празника",
+          "<strong>Кърпа за лице</strong> – 40 × 60 см",
+          "<strong>Свещник с име</strong> – за кръщелната свещ, остава за спомен",
+        ],
+      },
+      {
+        heading: "Поръчайте навреме",
+        paragraphs: [
+          "Изработката отнема 1–2 работни дни, а доставката – още 1–3 работни дни. Поръчайте поне седмица преди кръщенето. Още идеи има в <a href=\"/podaratsi/podarak-za-krashtene\">подаръци за кръщене</a>.",
+        ],
+      },
+    ],
+    faq: [FAQ_NAME, FAQ_PRODUCTION, FAQ_SHIPPING, FAQ_RETURNS_NAME],
+    related: ["podarak-za-krashtene", "podarak-za-bebe"],
+  },
+
   "personalizirani-koledni-ornamenti": {
     title: "Коледни играчки за елха с име",
     description:
@@ -387,7 +420,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
 // Occasion landing pages (/podaratsi/[slug])
 // ---------------------------------------------------------------------------
 
-export const LANDING_PAGES: LandingPage[] = [
+const ALL_LANDING_PAGES: LandingPage[] = [
   {
     slug: "koledni-podaratsi-s-ime",
     label: "Коледни подаръци",
@@ -466,7 +499,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         heading: "Подаръци от кръстници",
         paragraphs: [
-          "Традиционно кръстниците подаряват хавлия за кръщенето. Нашите <a href=\"/category/kids-towels\">хавлии с качулка и име</a> са практични и след празника, а <a href=\"/category/personalizirani-gergefi\">гергефът с име</a> и <a href=\"/category/kids-blankets\">муселиновото одеяло</a> са чудесно допълнение.",
+          "Традиционно кръстниците подаряват хавлия за кръщенето. Нашите <a href=\"/category/krashtene\">хавлии, халати и свещници за кръщене</a> са практични и след празника, а <a href=\"/category/personalizirani-gergefi\">гергефът с име</a> и <a href=\"/category/kids-blankets\">муселиновото одеяло</a> са чудесно допълнение.",
         ],
       },
       {
@@ -477,8 +510,8 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     faq: [FAQ_NAME, FAQ_PRODUCTION, FAQ_SHIPPING],
-    categories: ["kids-towels", "kids-blankets", "personalizirani-gergefi", "personalizirani-plusheni-igrachki"],
-    perCategory: 4,
+    categories: ["krashtene", "kids-blankets", "personalizirani-gergefi", "personalizirani-plusheni-igrachki"],
+    perCategory: 8,
     related: ["podarak-za-bebe", "podarak-za-proshtapulnik"],
   },
   {
@@ -566,8 +599,13 @@ export const LANDING_PAGES: LandingPage[] = [
   },
 ];
 
+/** Linked across the site; the Christmas page keeps its address but is not advertised off season */
+export const LANDING_PAGES = ALL_LANDING_PAGES.filter(
+  (p) => CHRISTMAS_SHOP_OPEN || p.slug !== "koledni-podaratsi-s-ime"
+);
+
 export const LANDING_BY_SLUG: Record<string, LandingPage> = Object.fromEntries(
-  LANDING_PAGES.map((p) => [p.slug, p])
+  ALL_LANDING_PAGES.map((p) => [p.slug, p])
 );
 
 // ---------------------------------------------------------------------------

@@ -12,7 +12,7 @@
         <!-- Header with Image -->
         <div class="qv__header">
           <NuxtImg
-            :src="product?.images?.[0]?.url || '/img/placeholder.png'"
+            :src="headerImage"
             :alt="product?.name"
             class="qv__header-img"
             format="webp"
@@ -47,6 +47,24 @@
                 :aria-label="getColorDisplayName(color)"
                 :title="getColorDisplayName(color)"
                 @click="selectedColor = getColorName(color)"
+              />
+            </div>
+          </div>
+
+          <!-- Thread colour (designs with a photo in each thread) -->
+          <div v-if="threadColors.length > 1" class="qv__group">
+            <p class="qv__label">ЦВЯТ НА БРОДЕРИЯТА: <strong>{{ threadColor }}</strong></p>
+            <div class="qv__swatches">
+              <button
+                v-for="thread in threadColors"
+                :key="thread.name"
+                type="button"
+                class="qv__swatch"
+                :class="{ 'qv__swatch--active': threadColor === thread.name }"
+                :style="{ background: thread.value }"
+                :aria-label="thread.name"
+                :title="thread.name"
+                @click="threadColor = thread.name"
               />
             </div>
           </div>
@@ -237,6 +255,8 @@ interface Product {
   price: number;
   compareAt?: number | null;
   images?: ProductImage[];
+  colorImages?: { color: string; images: ProductImage[] }[];
+  embroideryColors?: { name: string; value: string; images?: ProductImage[] }[];
   colors?: (string | { name: string; hex?: string })[];
   sizes?: string[];
   stock: number;
@@ -274,6 +294,17 @@ const toast = useToast();
 // Selection state
 const selectedColor = ref<string>("");
 const selectedSize = ref<string>("");
+const threadColor = ref("");
+const threadColors = computed(() => (props.product?.embroideryColors || []).filter((c) => c.images?.length));
+
+// Photo of what is being chosen: thread colour, then product colour, then the main photo
+const headerImage = computed(
+  () =>
+    threadColors.value.find((c) => c.name === threadColor.value)?.images?.[0]?.url ||
+    props.product?.colorImages?.find((c) => c.color === selectedColor.value)?.images?.[0]?.url ||
+    props.product?.images?.[0]?.url ||
+    "/img/placeholder.png",
+);
 
 // Embroidery state
 // Every product that can carry a name must have one (owner rule, 2026-12-24)
@@ -316,7 +347,7 @@ const personalizationFields = computed(() => {
 });
 
 // Non-embroidery categories (printed / 3D-raised name): use "Име" wording.
-const NON_EMBROIDERY_CATS = ["keychains", "personalizirani-koledni-ornamenti"];
+const NON_EMBROIDERY_CATS = ["keychains", "personalizirani-koledni-ornamenti", "personalizirani-igrachki", "krashtene"];
 const isEmbroideryProduct = computed(() => {
   const cat = props.product?.category;
   const slug = cat && typeof cat === "object" ? cat.slug : "";
@@ -352,6 +383,7 @@ watch(
     }
 
     // Reset embroidery
+    threadColor.value = threadColors.value[0]?.name || "";
     embroideryName.value = "";
     embroideryError.value = "";
     embroideryNotes.value = "";
@@ -555,7 +587,7 @@ const addToCart = () => {
         method: nameMethod.value?.type || "embroidery",
         methodLabel: nameMethod.value?.label || undefined,
         name: embroideryName.value.trim() || undefined,
-        color: undefined,
+        color: threadColor.value || undefined,
         font: undefined,
         notes: embroideryNotes.value.trim() || undefined,
         customFields: Object.keys(customFields.value).length > 0 
@@ -571,7 +603,7 @@ const addToCart = () => {
       id: props.product._id,
       name: props.product.name,
       price: finalPrice,
-      image: props.product.images?.[0]?.url,
+      image: headerImage.value,
       size: selectedSize.value || props.product.sizes?.[0],
       color: colorForCart,
       weight: props.product.weight || 0.5,

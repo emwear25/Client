@@ -123,6 +123,7 @@ export const useCartStore = defineStore("cart", () => {
     return JSON.stringify({
       method: emb.method || "embroidery",
       name: emb.name || "",
+      color: emb.color || "",
       notes: emb.notes || "",
       customFields: emb.customFields || {},
       pricedOptions: emb.pricedOptions?.map((o) => o.name).sort() || [],

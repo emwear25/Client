@@ -159,6 +159,7 @@ interface Product {
   createdAt: string;
   sizes?: string[];
   colors?: (string | ColorObject)[];
+  embroideryColors?: { name: string; value: string; images?: { url: string }[] }[];
   isActive?: boolean;
   reviewStats?: {
     averageRating: number;
@@ -254,10 +255,15 @@ const productUrl = computed(() => `/products/${props.product.slug || props.produ
 
 // Color helpers
 const hasColors = computed(() => {
-  return props.product.colors && props.product.colors.length > 0;
+  return productColors.value.length > 0;
 });
 
 const productColors = computed(() => {
+  // White robes and towels sold in several thread colours: show the threads
+  const threads = (props.product.embroideryColors || []).filter((c) => c.images?.length);
+  if (threads.length > 1) {
+    return threads.map((c) => ({ name: c.name, hex: c.value }));
+  }
   return props.product.colors || [];
 });
 

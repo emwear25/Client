@@ -34,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-import { LANDING_BY_SLUG, type LandingPage, type SeoFaq, type SeoSection } from "~/utils/seoContent";
+import { LANDING_PAGES, type LandingPage, type SeoFaq, type SeoSection } from "~/utils/seoContent";
 
 const props = withDefaults(
   defineProps<{
@@ -47,7 +47,7 @@ const props = withDefaults(
 
 const relatedPages = computed(() =>
   props.related
-    .map((slug) => LANDING_BY_SLUG[slug])
+    .map((slug) => LANDING_PAGES.find((p) => p.slug === slug))
     .filter((page): page is LandingPage => Boolean(page))
 );
 </script>

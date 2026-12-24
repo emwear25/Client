@@ -214,6 +214,27 @@
                 </div>
               </div>
 
+              <!-- Thread colour (shown when the design has a photo in each thread) -->
+              <div v-if="threadColors.length > 1" class="pdp-option">
+                <span id="pdp-thread" class="pdp-option__label"
+                  >Цвят на бродерията: <strong>{{ embroideryColor }}</strong></span
+                >
+                <div class="pdp-option__swatches" role="group" aria-labelledby="pdp-thread">
+                  <button
+                    v-for="thread in threadColors"
+                    :key="thread.name"
+                    type="button"
+                    class="pdp-swatch"
+                    :class="{ 'pdp-swatch--active': embroideryColor === thread.name }"
+                    :style="{ background: thread.value }"
+                    :title="thread.name"
+                    :aria-label="thread.name"
+                    :aria-pressed="embroideryColor === thread.name"
+                    @click="embroideryColor = thread.name"
+                  />
+                </div>
+              </div>
+
               <!-- Sizes -->
               <div v-if="product.sizes && product.sizes.length" class="pdp-option">
                 <label class="pdp-option__label"
@@ -758,6 +779,8 @@ interface ProductImage {
 interface EmbroideryColor {
   name: string;
   value: string;
+  /** Photo of the design in this thread; colours with photos can be chosen */
+  images?: ProductImage[];
 }
 
 interface Variant {
@@ -883,7 +906,7 @@ const selectedMethod = ref<string>("");
 
 // Non-embroidery categories (printed / 3D-raised name, NOT stitched):
 // use "Име" wording instead of "Бродирано име".
-const NON_EMBROIDERY_CATS = ["keychains", "personalizirani-koledni-ornamenti", "personalizirani-igrachki"];
+const NON_EMBROIDERY_CATS = ["keychains", "personalizirani-koledni-ornamenti", "personalizirani-igrachki", "krashtene"];
 const isEmbroideryProduct = computed(() => {
   const cat = product.value?.category as any;
   const slug = cat && typeof cat === "object" ? cat.slug : "";
@@ -945,6 +968,9 @@ const formatMethodPrice = (price: number) =>
   price > 0 ? `+${price.toFixed(2).replace(".", ",")} €` : "включено в цената";
 const embroideryName = ref("");
 const embroideryColor = ref("");
+const threadColors = computed(() =>
+  (product.value?.embroideryColors || []).filter((c) => c.images?.length),
+);
 const embroideryFont = ref("");
 const embroideryError = ref("");
 const embroideryNotes = ref(""); // General notes/instructions field
@@ -1099,7 +1125,8 @@ if (productData.value) {
   }
   if (product.value.embroideryColors && product.value.embroideryColors.length > 0) {
     const firstColor = product.value.embroideryColors[0];
-    embroideryColor.value = firstColor?.value || '';
+    // Threads with photos go into the order by name ("Златисто"), not as a hex code
+    embroideryColor.value = (firstColor?.images?.length ? firstColor.name : firstColor?.value) || '';
   }
 
   // Load review stats if available
@@ -1211,6 +1238,10 @@ const parsedDescription = computed(() => {
 // Gallery images for the currently selected color: the color's own gallery
 // when one is uploaded, otherwise the product's shared images
 const displayImages = computed<ProductImage[]>(() => {
+  const thread = threadColors.value.find((c) => c.name === embroideryColor.value);
+  if (thread?.images?.length) {
+    return thread.images;
+  }
   const shared = product.value?.images || [];
   if (!selectedColor.value || !product.value?.colorImages?.length) {
     return shared;

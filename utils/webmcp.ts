@@ -5,6 +5,8 @@
  * Loaded only when the browser supports WebMCP. Agents can search and open
  * products; ordering, payment and login are deliberately not exposed.
  */
+import { CHRISTMAS_SHOP_OPEN } from "./seasons";
+
 interface CatalogProduct {
   name: string;
   slug: string;
@@ -33,7 +35,8 @@ const CATEGORIES: Record<string, string> = {
   "personalizirani-igrachki": "играчки",
   "personalizirani-plusheni-igrachki": "плюшени играчки",
   "personalizirani-gergefi": "гергефи",
-  "personalizirani-koledni-ornamenti": "коледни играчки за елха",
+  krashtene: "кръщене",
+  ...(CHRISTMAS_SHOP_OPEN ? { "personalizirani-koledni-ornamenti": "коледни играчки за елха" } : {}),
 };
 
 const MAX_RESULTS = 6;

@@ -50,7 +50,7 @@
             <TransitionGroup name="cart-item" tag="div" class="cart-items-list">
               <article
                 v-for="item in cartStore.items"
-                :key="`${item.id}-${item.size}-${item.color}-${item.embroidery?.name}-${item.embroidery?.notes}`"
+                :key="`${item.id}-${item.size}-${item.color}-${item.embroidery?.name}-${item.embroidery?.color}-${item.embroidery?.notes}`"
                 class="cart-item"
               >
                 <!-- Product Image -->
@@ -84,6 +84,9 @@
                   <div v-if="item.embroidery" class="cart-item__embroidery">
                     <span v-if="item.embroidery.name" class="cart-item__emb-item">
                       🧵 <strong>{{ item.embroidery.methodLabel || (item.embroidery.method === 'print' ? 'Печат' : 'Бродерия') }}:</strong> {{ item.embroidery.name }}
+                    </span>
+                    <span v-if="item.embroidery.color" class="cart-item__emb-item">
+                      Цвят на бродерията: {{ item.embroidery.color }}
                     </span>
                     <!-- Custom fields (skip boolean values - those are checkbox options) -->
                     <template v-if="item.embroidery.customFields">
