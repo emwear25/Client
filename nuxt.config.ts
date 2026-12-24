@@ -1,4 +1,10 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const agentCatalogHeaders = {
+  "Content-Type": "application/ai-catalog+json; charset=utf-8",
+  "Access-Control-Allow-Origin": "*",
+  "Cache-Control": "public, max-age=3600",
+};
+
 export default defineNuxtConfig({
   compatibilityDate: "2025-05-15",
 
@@ -149,6 +155,9 @@ export default defineNuxtConfig({
         // See product/category/blog pages for canonical implementation
         // The hero and product photos come from Cloudinary
         { rel: "preconnect", href: "https://res.cloudinary.com" },
+        // Agentic Resource Discovery: tells AI agents where our catalogue is.
+        // /.well-known/ard.json must stay an exact copy of this file
+        { rel: "ai-catalog", href: "/.well-known/ai-catalog.json" },
         // Preload critical fonts (discovered late via CSS otherwise)
         {
           rel: "preload",
@@ -388,6 +397,16 @@ export default defineNuxtConfig({
     "/podaratsi": { ssr: true, isr: 3600, headers: { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } },
     "/ranitsi/**": { ssr: true, isr: 300, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },
     "/podaratsi/**": { ssr: true, isr: 300, headers: { "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600" } },
+    // Public files for AI agents, readable from any origin
+    "/.well-known/ai-catalog.json": { headers: agentCatalogHeaders },
+    "/.well-known/ard.json": { headers: agentCatalogHeaders },
+    "/skills/**": {
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=3600",
+      },
+    },
     // File names carry no hash: long but not immutable
     "/fonts/**": { headers: { "Cache-Control": "public, max-age=2592000, stale-while-revalidate=86400" } },
     // Private pages - no cache + noindex for search engines

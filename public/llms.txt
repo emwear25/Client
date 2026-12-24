@@ -30,6 +30,10 @@
 - [Доставка и връщане](https://www.emwear.bg/shipping)
 - [Контакти](https://www.emwear.bg/contact)
 
+## За AI агенти
+
+- [Как да намериш и подготвиш поръчка (SKILL.md)](https://www.emwear.bg/skills/emwear-gifts/SKILL.md)
+
 ## Каталог
 
 - [Карта на сайта](https://www.emwear.bg/sitemap_index.xml)

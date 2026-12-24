@@ -1,0 +1,34 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "emWear"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:www.emwear.bg:emwear-gifts:skill",
+      "type": "application/agent-skills+md",
+      "url": "https://www.emwear.bg/skills/emwear-gifts/SKILL.md",
+      "displayName": "emWear: персонализирани детски подаръци",
+      "description": "How to find children's gifts personalised with a name at emWear, a Bulgarian online shop, and prepare an order: categories, name rules, delivery, payment and returns.",
+      "representativeQueries": [
+        "Детска раница с бродирано име",
+        "Подарък с име за дете до 30 евро",
+        "Personalised backpack for a child in Bulgaria",
+        "Халат с име за момиче"
+      ],
+      "tags": [
+        "gifts",
+        "children",
+        "personalised",
+        "embroidery",
+        "Bulgaria"
+      ],
+      "publisher": {
+        "identifier": "https://www.emwear.bg/",
+        "displayName": "emWear"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-24T00:00:00Z"
+    }
+  ]
+}
