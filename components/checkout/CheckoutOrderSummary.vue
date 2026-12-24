@@ -201,6 +201,7 @@ const formatFieldLabel = (fieldName: string): string => {
   const fieldLabels: Record<string, string> = {
     babyName: 'Име на бебето',
     birthDate: 'Дата на раждане',
+    christeningDate: 'Дата на кръщенето',
     birthTime: 'Час на раждане',
     babyWeight: 'Тегло при раждане',
     babyLength: 'Ръст при раждане',

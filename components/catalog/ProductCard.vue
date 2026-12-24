@@ -94,7 +94,7 @@
       </div>
       <div class="product-card__price-wrapper">
         <div class="product-card__price">
-          <span class="product-card__price-current">{{ formatPrice(displayPrice) }}</span>
+          <span class="product-card__price-current">{{ isSet ? "от " : "" }}{{ formatPrice(displayPrice) }}</span>
           <span v-if="product.compareAt || product.originalPrice" class="product-card__price-old">
             {{ formatPrice(product.compareAt || product.originalPrice) }}
           </span>
@@ -227,6 +227,8 @@ const savePercent = computed(() => {
 });
 
 const { formatMoney } = useCurrency();
+
+const isSet = computed(() => Boolean(setSizeChoices(props.product.sizes)));
 
 // Get display price - use variant prices if available, otherwise base price
 const displayPrice = computed(() => {

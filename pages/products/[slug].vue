@@ -235,8 +235,49 @@
                 </div>
               </div>
 
+              <!-- Sets: size and number of pieces as two choices -->
+              <template v-if="setChoices && currentSet">
+                <div class="pdp-option">
+                  <span id="pdp-set-size" class="pdp-option__label"
+                    >Размер: <strong>{{ currentSet.base }}</strong></span
+                  >
+                  <div class="pdp-option__buttons" role="group" aria-labelledby="pdp-set-size">
+                    <button
+                      v-for="base in setChoices.bases"
+                      :key="base"
+                      type="button"
+                      class="pdp-option__btn"
+                      :class="{ 'pdp-option__btn--active': currentSet.base === base }"
+                      :aria-pressed="currentSet.base === base"
+                      @click="selectedSize = formatSetSize(base, currentSet.count)"
+                    >
+                      {{ base }}
+                    </button>
+                  </div>
+                </div>
+                <div class="pdp-option">
+                  <span id="pdp-set-count" class="pdp-option__label"
+                    >Комплект: <strong>{{ currentSet.count }} броя</strong></span
+                  >
+                  <div class="pdp-option__buttons pdp-sets" role="group" aria-labelledby="pdp-set-count">
+                    <button
+                      v-for="count in setChoices.counts"
+                      :key="count"
+                      type="button"
+                      class="pdp-option__btn pdp-sets__btn"
+                      :class="{ 'pdp-option__btn--active': currentSet.count === count }"
+                      :aria-pressed="currentSet.count === count"
+                      @click="selectedSize = formatSetSize(currentSet.base, count)"
+                    >
+                      <span>{{ count }} бр.</span>
+                      <span class="pdp-sets__each">{{ formatPrice(setPiecePrice(count)) }}/бр.</span>
+                    </button>
+                  </div>
+                </div>
+              </template>
+
               <!-- Sizes -->
-              <div v-if="product.sizes && product.sizes.length" class="pdp-option">
+              <div v-else-if="product.sizes && product.sizes.length" class="pdp-option">
                 <label class="pdp-option__label"
                   >Размер: <strong>{{ selectedSize || product.sizes[0] }}</strong></label
                 >
@@ -322,6 +363,30 @@
                     }}</span>
                   </div>
                   
+                  <!-- Christening date on the magnets that have room for it -->
+                  <div v-if="setNeedsDate" class="pdp-custom__field">
+                    <label for="pdp-set-date" class="pdp-custom__field-label"
+                      >Дата на кръщенето <span class="pdp-custom__required">*</span></label
+                    >
+                    <input
+                      id="pdp-set-date"
+                      v-model="setDate"
+                      type="date"
+                      class="pdp-custom__input"
+                      :class="{ 'pdp-custom__input--error': setDateError }"
+                      required
+                      @blur="validateEmbroidery"
+                    />
+                    <span v-if="setDateError" class="pdp-custom__error" role="alert">{{ setDateError }}</span>
+                  </div>
+                  <p v-else-if="setChoices" class="pdp-custom__note">
+                    На размер {{ currentSet?.base }} има място само за името, без дата.
+                  </p>
+                  <p v-if="setChoices" class="pdp-custom__note">
+                    По-големите комплекти се изработват по-дълго. Поръчайте поне две седмици преди
+                    кръщенето.
+                  </p>
+
                   <!-- Category-Specific Personalization Fields (e.g., birth details for гергефи) -->
                   <template v-if="personalizationFields.length > 0">
                     <div 
@@ -1003,9 +1068,26 @@ const personalizationFields = computed(() => {
   return category.personalizationFields || [];
 });
 
+// Sets (christening magnets): size + number of pieces, and the date
+const setChoices = computed(() => setSizeChoices(product.value?.sizes));
+const currentSet = computed(() =>
+  setChoices.value ? parseSetSize(selectedSize.value || product.value?.sizes?.[0]) : null,
+);
+const setNeedsDate = computed(() => setHasDate(currentSet.value?.base));
+const setDate = ref("");
+const setDateError = ref("");
+const setPiecePrice = (count: number) => {
+  const size = formatSetSize(currentSet.value?.base || "", count);
+  const variant = product.value?.variants?.find((v: Variant) => v.size === size && v.price != null);
+  return (variant?.price ?? product.value?.price ?? 0) / count;
+};
+
 // Validation for embroidery
 const validateEmbroidery = () => {
   let isValid = true;
+
+  setDateError.value = setNeedsDate.value && !setDate.value ? "Моля, изберете дата." : "";
+  if (setDateError.value) isValid = false;
   
   // Get non-checkbox personalization fields
   const nonCheckboxFields = personalizationFields.value.filter((f: any) => f.type !== 'checkbox');
@@ -1561,9 +1643,11 @@ const addToCart = () => {
         font: embroideryFont.value || undefined,
         notes: embroideryNotes.value.trim() || undefined,
         // Include category-specific custom fields (e.g., birth details)
-        customFields: Object.keys(customFields.value).length > 0 
-          ? { ...customFields.value }
-          : undefined,
+        customFields: setNeedsDate.value
+          ? { ...customFields.value, christeningDate: formatSetDate(setDate.value) }
+          : Object.keys(customFields.value).length > 0
+            ? { ...customFields.value }
+            : undefined,
         // Include priced options (checkboxes with prices)
         pricedOptions: pricedOptions.length > 0 ? pricedOptions : undefined,
         optionsTotal: pricedOptionsTotal.value > 0 ? pricedOptionsTotal.value : undefined,
@@ -2162,6 +2246,27 @@ const handleStatsUpdated = (stats?: ReviewStats) => {
       color: $color-white;
       border-color: $brand-ink;
     }
+  }
+}
+
+// Sets: number of pieces with the price of one piece under it
+.pdp-sets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+
+  &__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 0.5rem;
+    font-weight: 600;
+  }
+
+  &__each {
+    font-size: 0.8125rem;
+    font-weight: 400;
   }
 }
 

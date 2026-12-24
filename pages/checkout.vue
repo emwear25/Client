@@ -1472,7 +1472,7 @@ const handleSubmit = async () => {
                 Object.entries(item.embroidery.customFields).forEach(([key, value]) => {
                   if (value && typeof value !== 'boolean') {
                      // Try to format key nicely if possible, or just use value
-                     parts.push(`${value}`);
+                     parts.push(key === "christeningDate" ? `Дата: ${value}` : `${value}`);
                   }
                 });
               }

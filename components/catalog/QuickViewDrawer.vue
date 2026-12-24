@@ -70,7 +70,7 @@
           </div>
 
           <!-- Sizes (if available) -->
-          <div v-if="product?.sizes?.length" class="qv__group">
+          <div v-if="product?.sizes?.length && !isSet" class="qv__group">
             <p class="qv__label">
               РАЗМЕР: <strong>{{ selectedSize || product.sizes[0] }}</strong>
             </p>
@@ -88,7 +88,7 @@
           </div>
 
           <!-- Embroidery Customization -->
-          <div v-if="embroideryEnabled" class="qv__custom">
+          <div v-if="embroideryEnabled && !isSet" class="qv__custom">
             <div class="qv__custom-item">
               <div class="qv__custom-label">
                 <img src="/img/embroidered.svg" alt="" class="qv__custom-icon" />
@@ -199,7 +199,17 @@
             </div>
           </div>
 
+          <!-- Sets are priced per size and number of pieces: chosen on the product page -->
+          <NuxtLink
+            v-if="isSet && product"
+            :to="`/products/${product.slug || product._id}`"
+            class="btn btn--primary qv__cta"
+            @click="emit('close')"
+          >
+            Избери размер и брой
+          </NuxtLink>
           <button
+            v-else
             class="btn btn--primary qv__cta"
             :disabled="availableStock <= 0"
             @click="addToCart"
@@ -294,6 +304,7 @@ const toast = useToast();
 // Selection state
 const selectedColor = ref<string>("");
 const selectedSize = ref<string>("");
+const isSet = computed(() => Boolean(setSizeChoices(props.product?.sizes)));
 const threadColor = ref("");
 const threadColors = computed(() => (props.product?.embroideryColors || []).filter((c) => c.images?.length));
 
